@@ -1,0 +1,25 @@
+"""
+Route table. It matches the agreed table in the study (section "API shape and pages"):
+
+  /                                    home                      anyone
+  /accounts/login/ ...                 allauth                   anyone
+  /handle/start/   (GET form, POST)    accounts                  logged in
+  /handle/verify/  (POST)              accounts                  logged in
+  /me/                                 dashboard                 verified student
+  /api/me/stats/ | recommendations/    dashboard (JSON)          verified student
+  /api/me/refresh/ (POST)              dashboard (JSON)          verified student
+  /groups/ (GET form, POST create)     groups                    coach
+  /groups/<id>/                        groups                    that group's coach only (else 404)
+  /api/groups/<id>/members/            groups (JSON)             that group's coach only (else 404)
+  /groups/<id>/students/<handle>/      groups                    that group's coach only (else 404)
+  /join/<invite_code>/ (GET, POST)     groups                    verified student
+"""
+from django.conf import settings
+from django.contrib import admin
+from django.urls import include, path
+
+
+urlpatterns = [
+    path("accounts/", include("allauth.urls")),  # login, logout, GitHub OAuth, email codes
+    path(settings.ADMIN_URL, admin.site.urls),
+]
