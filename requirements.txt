@@ -1,0 +1,9 @@
+# Darb backend — exact versions this code was tested with (Python 3.11, 3.12 and 3.13).
+# Install:  pip install -r requirements.txt
+Django==5.2.20                       # 5.2 is an LTS release: security fixes until 2028
+django-allauth[socialaccount]==65.23.1   # GitHub login + passwordless email-code login
+django-ratelimit==4.1.0              # rate limiting for /handle/start/ and /api/me/refresh/
+psycopg[binary]==3.3.10              # PostgreSQL driver
+requests==2.34.2                     # HTTP client for the Codeforces API (also installed by allauth)
+python-dotenv==1.2.4                 # reads .env in local development
+gunicorn==27.0.1                     # production WSGI server (used by Docker, Sameh's part)

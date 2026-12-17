@@ -1,7 +1,13 @@
+# Secrets — NEVER commit these
+.env
+*.pem
+*.key
+id_rsa*
+*.sqlite3
+
 # Python
 __pycache__/
 *.py[cod]
-*.egg-info/
 .venv/
 venv/
 .pytest_cache/
@@ -9,30 +15,28 @@ venv/
 htmlcov/
 
 # Django
+staticfiles/
+media/
 *.log
-db.sqlite3
-/staticfiles/
-/media/
 
-# Secrets — never commit these
-.env
+# Node / Tailwind build
+node_modules/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets (more)
 .env.*
 !.env.example
-*.pem
-*.key
 judge_*
 !judge_*.pub
 
-# Local data (Codeforces fixtures stay outside the repo)
+# Local data
 darb-fixtures/
 
-# Tailwind standalone binary and build output
+# Tailwind standalone binary
 tailwindcss
 tailwindcss.exe
-static/css/output.css
-
-# Editors / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db

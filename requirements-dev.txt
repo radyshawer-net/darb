@@ -1,0 +1,3 @@
+# Only needed on a developer machine:   pip install -r requirements-dev.txt
+-r requirements.txt
+coverage==7.18.0     # python -m coverage run manage.py test && python -m coverage report -m
