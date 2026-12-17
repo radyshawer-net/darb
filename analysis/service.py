@@ -40,7 +40,7 @@ class StudentAnalysis:
 
 def _cache_key(profile: CFProfile) -> str:
     stamp = profile.last_synced_at.timestamp() if profile.last_synced_at else "never"
-    return f"analysis:v1:{profile.handle}:{stamp}"
+    return f"analysis:v2:{profile.handle}:{stamp}"
 
 
 def get_student_analysis(handle: str) -> StudentAnalysis | None:

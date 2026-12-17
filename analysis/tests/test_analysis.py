@@ -7,7 +7,7 @@ Run from the repo root:
 import unittest
 
 from analysis.recommend import recommend
-from analysis.weakness import (CORE_PENALTY, analyze, estimate_rating, problem_key,
+from analysis.weakness import (CORE_PENALTY, REASON_CODES, analyze, estimate_rating, problem_key,
                                summarize_attempts, tag_stats, weakest_tags)
 
 
@@ -72,6 +72,26 @@ class WeaknessTests(unittest.TestCase):
         self.assertGreater(stats["dp"].score, stats["greedy"].score)
         self.assertEqual(stats["dp"].fail_rate, 1.0)
         self.assertEqual(stats["greedy"].score, 0.0)  # 4 solved ≥ 3: no penalty
+
+    def test_reasons_are_codes_with_numbers(self):
+        subs = []
+        t = 0
+        for i in range(3):
+            for _ in range(3):
+                t += 1
+                subs.append(sub(20 + i, "A", "WRONG_ANSWER", t, tags=("dp",)))
+        reasons = tag_stats(summarize_attempts(subs), rating=1300)["dp"].reasons
+        codes = [r["code"] for r in reasons]
+        self.assertEqual(codes, ["failed_many", "many_wrong", "core_few_solved"])
+        self.assertTrue(all(r["code"] in REASON_CODES for r in reasons))
+        self.assertEqual(reasons[0]["failed"], 3)
+        self.assertEqual(reasons[0]["attempted"], 3)
+        self.assertEqual(reasons[1]["avg_wrong"], 3.0)
+        self.assertEqual(reasons[2]["solved"], 0)
+
+    def test_untried_core_tag_reason(self):
+        reasons = tag_stats({}, rating=800)["greedy"].reasons
+        self.assertEqual(reasons, [{"code": "core_not_practised"}])
 
     def test_out_of_band_problems_are_ignored(self):
         subs = [sub(1, "A", "WRONG_ANSWER", 1, rating=2400, tags=("fft",))]

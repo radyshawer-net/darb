@@ -44,6 +44,13 @@ CORE_TAG_LEVEL = {
 }
 CORE_TAGS = frozenset(CORE_TAG_LEVEL)
 
+# Why a tag is weak. Codes, not sentences, so the page can show them in any language.
+FAILED_MANY = "failed_many"                # failed, attempted
+MANY_WRONG = "many_wrong"                  # avg_wrong
+CORE_NOT_PRACTISED = "core_not_practised"  # (no numbers)
+CORE_FEW_SOLVED = "core_few_solved"        # solved
+REASON_CODES = (FAILED_MANY, MANY_WRONG, CORE_NOT_PRACTISED, CORE_FEW_SOLVED)
+
 # Verdicts that mean "the solution was judged and was wrong".
 # COMPILATION_ERROR, SKIPPED, TESTING etc. are not counted as wrong attempts.
 WRONG_VERDICTS = frozenset({
@@ -114,7 +121,9 @@ class TagStats:
     fail_rate: float = 0.0
     avg_wrong: float = 0.0
     score: float = 0.0
-    reasons: list[str] = field(default_factory=list)
+    # Each reason is {"code": <one of REASON_CODES>, ...numbers}; the page turns it
+    # into a sentence in the user's language (see templates/partials/weakness_reason.html).
+    reasons: list[dict] = field(default_factory=list)
 
 
 def tag_stats(attempts: dict[str, Attempt], rating: int, band: int = BAND) -> dict[str, TagStats]:
@@ -144,17 +153,17 @@ def tag_stats(attempts: dict[str, Attempt], rating: int, band: int = BAND) -> di
         wrong_scaled = min(st.avg_wrong, WRONG_CAP) / WRONG_CAP
         st.score = W_FAIL * st.fail_rate + W_WRONG * wrong_scaled
         if st.fail_rate >= 0.5 and st.attempted >= 2:
-            st.reasons.append(f"failed {st.failed} of {st.attempted} problems near your level")
+            st.reasons.append({"code": FAILED_MANY, "failed": st.failed, "attempted": st.attempted})
         if st.avg_wrong >= 2:
-            st.reasons.append(f"{st.avg_wrong:.1f} wrong attempts per problem on average")
+            st.reasons.append({"code": MANY_WRONG, "avg_wrong": round(st.avg_wrong, 1)})
         in_reach = rating + band >= CORE_TAG_LEVEL.get(st.tag, 10**9)
         if st.is_core and in_reach and st.solved < MIN_SOLVED_IN_BAND:
             missing = MIN_SOLVED_IN_BAND - st.solved
             st.score += CORE_PENALTY * missing / MIN_SOLVED_IN_BAND
             if st.attempted == 0:
-                st.reasons.append("core topic for your level that you have not practised yet")
+                st.reasons.append({"code": CORE_NOT_PRACTISED})
             else:
-                st.reasons.append(f"core topic: only {st.solved} solved near your level")
+                st.reasons.append({"code": CORE_FEW_SOLVED, "solved": st.solved})
         st.score = round(st.score, 3)
     return stats
 
