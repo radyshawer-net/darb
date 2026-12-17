@@ -38,6 +38,11 @@ class StudentAnalysis:
         return [r for r in self.recommendations if r.for_tag == tag]
 
 
+    @property
+    def topics(self) -> list[tuple[TagStats, list[Recommendation]]]:
+        """(weak topic, its recommended problems), in weakness order, for templates."""
+        return [(w, self.recommendations_for(w.tag)) for w in self.weakest]
+
 def _cache_key(profile: CFProfile) -> str:
     stamp = profile.last_synced_at.timestamp() if profile.last_synced_at else "never"
     return f"analysis:v2:{profile.handle}:{stamp}"

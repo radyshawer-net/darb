@@ -123,3 +123,51 @@ msgstr "Create one"
 
 msgid "الدخول بـ %(name)s"
 msgstr "Continue with %(name)s"
+
+
+
+msgid "اربط حساب Codeforces"
+msgstr "Link your Codeforces account"
+
+msgid "عشان نحلل محاولاتك، محتاجين الـ handle بتاعك على Codeforces ونتأكد إنه بتاعك."
+msgstr "To analyse your attempts we need your Codeforces handle, and to confirm it is yours."
+
+msgid "اربط الـ handle"
+msgstr "Link my handle"
+
+msgid "بنجهز تحليلك"
+msgstr "Preparing your analysis"
+
+msgid "بنجيب محاولاتك من Codeforces. ده بياخد دقيقة أو اتنين، والصفحة هتتحدث لوحدها."
+msgstr "We are fetching your attempts from Codeforces. It takes a minute or two, and this page refreshes by itself."
+
+msgid "ملفك على Codeforces"
+msgstr "Your Codeforces profile"
+
+msgid "(بيفتح في تاب جديد)"
+msgstr "(opens in a new tab)"
+
+msgid "المستوى"
+msgstr "Rating"
+
+msgid "تقديري"
+msgstr "estimated"
+
+msgid "مسائل اتحلّت"
+msgstr "Problems solved"
+
+msgid "أضعف مواضيعك"
+msgstr "Your weakest topics"
+
+msgid "اتمرّن على دول"
+msgstr "Practise these"
+
+#, python-format
+msgid "حلّها %(n)s"
+msgstr "solved by %(n)s"
+
+msgid "مفيش مسائل مناسبة للموضوع ده في مستواك دلوقتي."
+msgstr "No suitable problems for this topic at your level right now."
+
+msgid "لسه محاولاتك في مستواك قليلة، فمش قادرين نحدد نقط ضعفك. حل كام مسألة وارجع تاني."
+msgstr "You have few attempts at your level so far, so we cannot spot weak topics yet. Solve a few problems and come back."
