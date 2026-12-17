@@ -3,6 +3,7 @@ Route table. It matches the agreed table in the study (section "API shape and pa
 
   /                                    home                      anyone
   /accounts/login/ ...                 allauth                   anyone
+  /i18n/setlang/   (POST)              django (language switch)  anyone
   /handle/start/   (GET form, POST)    accounts                  logged in
   /handle/verify/  (POST)              accounts                  logged in
   /me/                                 dashboard                 verified student
@@ -21,5 +22,6 @@ from django.urls import include, path
 
 urlpatterns = [
     path("accounts/", include("allauth.urls")),  # login, logout, GitHub OAuth, email codes
+    path("i18n/", include("django.conf.urls.i18n")),  # language switch (ع | EN)
     path(settings.ADMIN_URL, admin.site.urls),
 ]

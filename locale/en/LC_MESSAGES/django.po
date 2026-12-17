@@ -1,0 +1,22 @@
+# English translation for Darb. The source language (msgid) is Arabic.
+# After editing:  python manage.py compilemessages
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+#: templates/partials/weakness_reason.html
+msgid "فشلت في %(failed)s من %(attempted)s مسائل في مستواك"
+msgstr "Failed %(failed)s of %(attempted)s problems near your level"
+
+#: templates/partials/weakness_reason.html
+msgid "%(n)s محاولات غلط في المتوسط لكل مسألة"
+msgstr "%(n)s wrong attempts per problem on average"
+
+#: templates/partials/weakness_reason.html
+msgid "موضوع أساسي لمستواك ولسه متدربتش عليه"
+msgstr "A core topic for your level that you haven't practised yet"
+
+#: templates/partials/weakness_reason.html
+msgid "موضوع أساسي: حلّيت %(n)s بس في مستواك"
+msgstr "Core topic: only %(n)s solved near your level"

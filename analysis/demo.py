@@ -11,6 +11,17 @@ from pathlib import Path
 from .recommend import recommend
 from .weakness import analyze
 
+ENGLISH = {
+    "failed_many": "failed {failed} of {attempted} problems near your level",
+    "many_wrong": "{avg_wrong} wrong attempts per problem on average",
+    "core_not_practised": "core topic for your level that you have not practised yet",
+    "core_few_solved": "core topic: only {solved} solved near your level",
+}
+
+
+def reason_text(reason: dict) -> str:
+    return ENGLISH[reason["code"]].format(**reason)
+
 
 def main() -> None:
     if len(sys.argv) != 3:
@@ -33,7 +44,7 @@ def main() -> None:
         print(f"  {i}. {st.tag:<24} score {st.score:.2f}  "
               f"(tried {st.attempted}, solved {st.solved}, failed {st.failed})")
         for why in st.reasons:
-            print(f"       - {why}")
+            print(f"       - {reason_text(why)}")
 
     print("\nRecommended problems:")
     for rec in recommend(problemset, result["weakest"], result["solved_keys"], result["rating"]):
