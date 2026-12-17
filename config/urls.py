@@ -18,9 +18,11 @@ Route table. It matches the agreed table in the study (section "API shape and pa
 from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import TemplateView
 
 
 urlpatterns = [
+    path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path("accounts/", include("allauth.urls")),  # login, logout, GitHub OAuth, email codes
     path("i18n/", include("django.conf.urls.i18n")),  # language switch (ع | EN)
     path(settings.ADMIN_URL, admin.site.urls),

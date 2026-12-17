@@ -1,0 +1,97 @@
+/*
+ * Darb - Tailwind v4 entry file.
+ * Build (dev):  .\tailwindcss.exe -i static\css\input.css -o static\css\app.css --watch
+ * Build (prod): done inside deploy/Dockerfile with --minify.
+ * static/css/app.css is generated: never edit it, never commit it.
+ */
+@import "tailwindcss";
+
+/* Don't scan the vendored Chart.js bundle for class names. */
+@source not "../js/vendor";
+
+/* ---------- Fonts (self-hosted, no Google Fonts request) ---------- */
+@font-face {
+  font-family: "Cairo";
+  src: url("../fonts/cairo-arabic.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74,
+    U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Brand tokens ----------
+ * "static" keeps every variable in app.css even if no class uses it,
+ * because static/js/dashboard-chart.js reads --color-teal and --color-goal.
+ */
+@theme static {
+  --color-ink: #0b1220;
+  --color-paper: #f8fafc;
+  --color-teal: #0d9488;       /* charts, icons, large shapes */
+  --color-teal-dark: #0f766e;  /* text and buttons on light backgrounds (passes 4.5:1) */
+  --color-teal-light: #2dd4bf; /* text and lines on Ink */
+  --color-goal: #f59e0b;       /* backgrounds and shapes only, never text */
+
+  /* Latin letters use Space Grotesk; Arabic letters fall through to Cairo. */
+  --font-sans: "Space Grotesk", "Cairo", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Shared building blocks (use these in every page) ----------
+ * Tailwind v4: custom classes are declared with @utility so @apply and
+ * variants (hover:, sm:) work with them.
+ */
+@utility page {
+  @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+}
+
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white p-4 sm:p-6;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold transition-colors;
+}
+
+@utility btn-primary {
+  @apply btn bg-teal-dark text-white hover:bg-ink;
+}
+
+@utility btn-ghost {
+  @apply btn border border-slate-300 bg-white text-ink hover:bg-slate-100;
+}
+
+@utility link {
+  @apply font-bold text-teal-dark underline underline-offset-4 hover:text-ink;
+}
+
+/* Numbers, handles and code stay left-to-right inside Arabic text. */
+@utility ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-goal);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

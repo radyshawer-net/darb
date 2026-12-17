@@ -40,3 +40,6 @@ darb-fixtures/
 # Tailwind standalone binary
 tailwindcss
 tailwindcss.exe
+
+static/css/app.css
+*.mo
