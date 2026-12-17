@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Connect your Codeforces account" %} · Darb{% endblock %}
+
+{% block main %}
+<main class="relative isolate min-h-[calc(100vh-5rem)] overflow-hidden bg-linear-to-br from-night via-deep to-tide px-4 py-8 sm:py-12">
+  <div class="pointer-events-none absolute -top-24 -end-24 -z-10 size-72 rounded-full bg-teal/25 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-28 -start-24 -z-10 size-72 rounded-full bg-amber/15 blur-3xl"></div>
+
+  <div class="mx-auto w-full max-w-3xl">
+
+    <ol class="flex items-center gap-2 text-sm font-semibold text-white sm:gap-3">
+      <li class="flex items-center gap-2 text-mint">
+        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-mint text-xs font-bold text-night">1</span>
+        <span class="hidden sm:inline">{% trans "Handle" %}</span>
+      </li>
+      <span class="h-px w-6 bg-white/30 sm:w-10"></span>
+      <li class="flex items-center gap-2">
+        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-amber text-xs font-bold text-night">2</span>
+        {% trans "Verify it's yours" %}
+      </li>
+      <span class="h-px w-6 bg-white/30 sm:w-10"></span>
+      <li class="flex items-center gap-2 font-normal text-white/60">
+        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-white/15 text-xs font-bold">3</span>
+        <span class="hidden sm:inline">{% trans "Analysis" %}</span>
+      </li>
+    </ol>
+
+    <h1 class="mt-6 text-2xl font-extrabold leading-tight text-white sm:mt-8 sm:text-3xl">{% trans "Connect your Codeforces account" %}</h1>
+    <p class="mt-2 text-sm text-white/75 sm:text-base">{% trans "So we know the account is really yours, and nobody can link someone else's." %}</p>
+
+    <section class="mt-6 rounded-2xl bg-white p-4 shadow-lg sm:p-5">
+      <label for="handle" class="block text-sm font-bold text-night">{% trans "Your handle" %}</label>
+      <div class="mt-3 flex flex-col gap-2 sm:flex-row-reverse sm:items-center sm:gap-4">
+        <input id="handle" name="handle" dir="ltr" placeholder="salma_noby" autocomplete="off" class="h-11 w-full min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-base text-night placeholder:font-light placeholder:text-slate-300 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal">
+        <span class="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-tide">
+          <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+          {% trans "Account found" %}
+        </span>
+      </div>
+    </section>
+
+    <section class="mt-4 rounded-2xl border-2 border-amber bg-white p-4 shadow-lg sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-base font-extrabold text-night sm:text-lg">{% trans "Submit one Compilation Error" %}</h2>
+        <div class="flex items-center gap-2 rounded-lg border border-amber/40 bg-amber-soft px-3 py-1.5">
+          <span class="text-xs text-amber-800 sm:text-sm">{% trans "Time left" %}</span>
+          <span class="text-lg font-extrabold leading-none text-night sm:text-xl" dir="ltr">04:32</span>
+        </div>
+      </div>
+
+      <ol class="mt-4 space-y-2 text-sm leading-6 text-slate-700 sm:text-base">
+        <li>1. {% trans "Open this problem on Codeforces:" %} <a href="#" class="font-bold text-tide underline">4A — Watermelon</a></li>
+        <li>2. {% trans "Submit any code that does not compile, for example one line:" %} <code class="rounded bg-slate-100 px-1.5 py-0.5 text-sm" dir="ltr">darb-verify</code></li>
+        <li>3. {% trans "Come back here and press Verify. We will look for that submission in the last 5 minutes." %}</li>
+      </ol>
+
+      <p class="mt-4 rounded-xl bg-foam p-3 text-xs leading-6 text-slate-600 sm:text-sm">
+        <strong class="text-night">{% trans "Why a Compilation Error?" %}</strong>
+        {% trans "It does not affect your rating or your stats, and nobody else can submit it from your account." %}
+      </p>
+
+      <div class="mt-4 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <a href="#" class="text-center text-sm font-semibold text-tide underline sm:text-start">{% trans "Change handle" %}</a>
+        <button type="button" class="h-11 rounded-xl bg-tide px-8 text-base font-bold text-white transition hover:bg-deep focus:outline-none focus:ring-2 focus:ring-teal">{% trans "Verify" %}</button>
+      </div>
+    </section>
+
+    <p class="mt-4 flex items-start gap-2 text-xs text-white/65 sm:text-sm">
+      <svg class="mt-0.5 size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 016 0v3"/></svg>
+      {% trans "Darb reads only the public data from your account (problems and rating). We will never ask for your Codeforces password." %}
+    </p>
+
+  </div>
+</main>
+{% endblock %}
