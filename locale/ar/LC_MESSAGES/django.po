@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "My dashboard"
+msgstr "لوحتي"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "For ICPC BATU students and coaches"
+msgstr "لطلاب ومدرّبي ICPC BATU"
+
+msgid "Your step-by-step path in competitive programming"
+msgstr "دربك خطوة بخطوة في البرمجة التنافسية"
+
+msgid "Connect your Codeforces account and Darb finds the topics you struggle with, then picks problems at the right level."
+msgstr "اربط حسابك على Codeforces وهيحدد درب المواضيع اللي بتتعب فيها، وبعدين يختار لك مسائل على مستواك."
+
+msgid "See your weak topics at a glance"
+msgstr "شوف نقط ضعفك من نظرة واحدة"
+
+msgid "10 problems matched to your level"
+msgstr "10 مسائل على قد مستواك"
+
+msgid "Coaches follow the whole group in one screen"
+msgstr "المدرّب يتابع المجموعة كلها في شاشة واحدة"
+
+msgid "Welcome to Darb"
+msgstr "أهلًا بيك في درب"
+
+msgid "Sign in to continue. No password needed."
+msgstr "سجّل دخولك للمتابعة. من غير باسورد."
+
+msgid "Continue with GitHub"
+msgstr "كمّل بـ GitHub"
+
+msgid "or"
+msgstr "أو"
+
+msgid "Email"
+msgstr "الإيميل"
+
+msgid "Email me a sign-in link"
+msgstr "ابعتلي لينك الدخول على الإيميل"
+
+msgid "Connect your Codeforces account"
+msgstr "اربط حسابك على Codeforces"
+
+msgid "Handle"
+msgstr "الـ handle"
+
+msgid "Verify it's yours"
+msgstr "تأكيد إنه بتاعك"
+
+msgid "Analysis"
+msgstr "التحليل"
+
+msgid "So we know the account is really yours, and nobody can link someone else's."
+msgstr "عشان نتأكد إن الحساب بتاعك فعلًا، ومحدش يقدر يربط حساب حد تاني."
+
+msgid "Your handle"
+msgstr "الـ handle بتاعك"
+
+msgid "Account found"
+msgstr "الحساب موجود"
+
+msgid "Submit one Compilation Error"
+msgstr "ابعت submission واحدة بـ Compilation Error"
+
+msgid "Time left"
+msgstr "الوقت الباقي"
+
+msgid "Open this problem on Codeforces:"
+msgstr "افتح المسألة دي على Codeforces:"
+
+msgid "Submit any code that does not compile, for example one line:"
+msgstr "ابعت أي كود مش بيعمل compile، مثلًا سطر واحد:"
+
+msgid "Come back here and press Verify. We will look for that submission in the last 5 minutes."
+msgstr "ارجع هنا واضغط \"تحقّق\". هندوّر على الـ submission دي في آخر 5 دقايق."
+
+msgid "Why a Compilation Error?"
+msgstr "ليه Compilation Error؟"
+
+msgid "It does not affect your rating or your stats, and nobody else can submit it from your account."
+msgstr "لأنها مش بتأثر على الـ rating ولا الإحصائيات بتاعتك، وفي نفس الوقت محدش يقدر يبعتها غير صاحب الحساب."
+
+msgid "Change handle"
+msgstr "غيّر الـ handle"
+
+msgid "Verify"
+msgstr "تحقّق"
+
+msgid "Darb reads only the public data from your account (problems and rating). We will never ask for your Codeforces password."
+msgstr "درب بيقرا الداتا العامة بس من حسابك (المسائل والـ rating). مش هنطلب الباسورد بتاع Codeforces أبدًا."
