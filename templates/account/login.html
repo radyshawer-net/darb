@@ -1,0 +1,48 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n socialaccount %}
+{% comment %}
+  Darb login. Our accounts have no passwords (settings: ACCOUNT_SIGNUP_FIELDS = ["email*"]),
+  so this page offers only:
+    1. GitHub (POST straight to the provider, no extra "Continue" page). It shows only
+       when a GitHub app is configured, so the page never crashes without one.
+    2. a one-time code sent to the email (posts to allauth's request-login-code view).
+{% endcomment %}
+
+{% block head_title %}{% translate "تسجيل الدخول" %}{% endblock head_title %}
+
+{% block content %}
+  {% get_providers as socialaccount_providers %}
+
+  <h1 class="text-start text-2xl font-bold text-ink">{% translate "تسجيل الدخول" %}</h1>
+  <p class="mt-3 text-start text-slate-600">{% translate "ادخل بحساب GitHub، أو بكود يوصلك على الإيميل." %}</p>
+
+  {% for provider in socialaccount_providers %}
+    {% if provider.id == "github" %}
+      <form method="post" action="{% provider_login_url provider.id process='login' %}" class="mt-6">
+        {% csrf_token %}
+        <button type="submit" class="btn w-full bg-ink text-paper hover:bg-teal-dark">
+          {% translate "الدخول بـ GitHub" %}
+        </button>
+      </form>
+
+      <div class="my-6 flex items-center gap-3 text-sm text-slate-500" aria-hidden="true">
+        <span class="h-px flex-1 bg-slate-200"></span>
+        <span>{% translate "أو" %}</span>
+        <span class="h-px flex-1 bg-slate-200"></span>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <form method="post" action="{% url 'account_request_login_code' %}" class="aa-fields mt-6 flex flex-col gap-3">
+    {% csrf_token %}
+    <label for="login-email">{% translate "الإيميل" %}</label>
+    <input id="login-email" name="email" type="email" required autocomplete="email" placeholder="name@example.com">
+    {{ redirect_field }}
+    <button type="submit" class="btn-primary w-full">{% translate "ابعتلي كود الدخول" %}</button>
+  </form>
+
+  <p class="mt-6 text-start text-sm text-slate-600">
+    {% translate "مفيش حساب بالإيميل؟" %}
+    <a href="{% url 'account_signup' %}" class="link">{% translate "اعمل حساب" %}</a>
+  </p>
+{% endblock content %}

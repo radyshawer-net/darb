@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% comment %}
+  Every allauth page (login, codes, email confirm, logout, GitHub confirm...)
+  extends this file, so they all get Darb's header, footer and language switch,
+  and sit in one centred card.
+{% endcomment %}
+
+{% block title %}{% block head_title %}{% endblock head_title %} · {% translate "درب" %}{% endblock %}
+
+{% block head %}{% block extra_head %}{% endblock extra_head %}{% endblock %}
+
+{% block main %}
+<main id="main" class="flex-1 py-10 sm:py-16">
+  <div class="page">
+    <div class="card mx-auto max-w-md">
+      {% block content %}{% endblock content %}
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}{% block extra_body %}{% endblock extra_body %}{% endblock %}

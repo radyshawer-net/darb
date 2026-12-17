@@ -1,0 +1,17 @@
+{% load allauth %}
+{% comment %} djlint:off {% endcomment %}
+{% comment %}
+  allauth passes "tags" such as "prominent,login,outline,primary".
+  outline/secondary -> light button, link -> text link, danger -> red, else -> main Teal button.
+{% endcomment %}
+<{% if attrs.href %}a href="{{ attrs.href }}"{% else %}button{% endif %}
+{% if attrs.form %}form="{{ attrs.form }}"{% endif %}
+{% if attrs.id %}id="{{ attrs.id }}"{% endif %}
+{% if attrs.name %}name="{{ attrs.name }}"{% endif %}
+{% if attrs.value %}value="{{ attrs.value }}"{% endif %}
+{% if attrs.type %}type="{{ attrs.type }}"{% endif %}
+class="{% if 'link' in attrs.tags %}link{% elif 'danger' in attrs.tags %}btn w-full bg-red-700 text-white hover:bg-red-800{% elif 'outline' in attrs.tags or 'secondary' in attrs.tags %}btn-ghost w-full{% else %}btn-primary w-full{% endif %}"
+>
+{% slot %}
+{% endslot %}
+</{% if attrs.href %}a{% else %}button{% endif %}>

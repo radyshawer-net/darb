@@ -97,3 +97,29 @@ msgstr "Practise"
 
 msgid "5 مسائل لكل موضوع، أصعب منك بشوية، واتحلّت كتير قبل كده."
 msgstr "5 problems per topic, a little above your level, each solved by many people before."
+
+
+
+msgid "ادخل بحساب GitHub، أو بكود يوصلك على الإيميل."
+msgstr "Log in with GitHub, or with a code sent to your email."
+
+msgid "الدخول بـ GitHub"
+msgstr "Continue with GitHub"
+
+msgid "أو"
+msgstr "or"
+
+msgid "الإيميل"
+msgstr "Email"
+
+msgid "ابعتلي كود الدخول"
+msgstr "Send me a sign-in code"
+
+msgid "مفيش حساب بالإيميل؟"
+msgstr "No email account yet?"
+
+msgid "اعمل حساب"
+msgstr "Create one"
+
+msgid "الدخول بـ %(name)s"
+msgstr "Continue with %(name)s"

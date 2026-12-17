@@ -61,9 +61,11 @@
     </div>
   {% endif %}
 
+  {% block main %}
   <main id="main" class="flex-1">
     {% block content %}{% endblock %}
   </main>
+  {% endblock %}
 
   <footer class="border-t border-slate-200 py-6 text-sm text-slate-600">
     <div class="page flex flex-wrap items-center justify-between gap-2">
