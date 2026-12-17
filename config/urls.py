@@ -19,10 +19,12 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
+from dashboard import views as dashboard_views
 
 
 urlpatterns = [
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
+    path("me/", dashboard_views.me, name="me"),
     path("accounts/", include("allauth.urls")),  # login, logout, GitHub OAuth, email codes
     path("i18n/", include("django.conf.urls.i18n")),  # language switch (ع | EN)
     path(settings.ADMIN_URL, admin.site.urls),

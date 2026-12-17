@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% comment %}
+  Student dashboard (/me/).
+  Context from dashboard.views.me:
+    needs_handle  True when the user has not linked + verified a Codeforces handle yet
+    analysis      analysis.service.StudentAnalysis, or None (handle known but not synced yet)
+  RTL rule: put the "ltr" class on the number/code itself, never on a line that also has Arabic words.
+{% endcomment %}
+
+{% block title %}{% translate "لوحتي" %} · {% translate "درب" %}{% endblock %}
+
+{% block head %}
+  {% if not needs_handle %}{% if not analysis or analysis.syncing %}
+    {# First sync still running: reload every 20 s until the analysis is ready. No JavaScript needed. #}
+    <meta http-equiv="refresh" content="20">
+  {% endif %}{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="page py-8 sm:py-12">
+
+  {% if needs_handle %}
+    <section class="card mx-auto max-w-xl">
+      <h1 class="text-start text-2xl font-bold">{% translate "اربط حساب Codeforces" %}</h1>
+      <p class="mt-3 text-start text-slate-600">{% translate "عشان نحلل محاولاتك، محتاجين الـ handle بتاعك على Codeforces ونتأكد إنه بتاعك." %}</p>
+      <a href="/handle/start/" class="btn-primary mt-6 w-full sm:w-auto">{% translate "اربط الـ handle" %}</a>
+    </section>
+
+  {% elif not analysis or analysis.syncing %}
+    <section class="card mx-auto max-w-xl" role="status">
+      <h1 class="text-start text-2xl font-bold">{% translate "بنجهز تحليلك" %}</h1>
+      <p class="mt-3 text-start text-slate-600">{% translate "بنجيب محاولاتك من Codeforces. ده بياخد دقيقة أو اتنين، والصفحة هتتحدث لوحدها." %}</p>
+    </section>
+
+  {% else %}
+    {# ---------- Summary ---------- #}
+    <section class="card" aria-labelledby="summary-title">
+      <h1 id="summary-title" class="text-start text-2xl font-bold">
+        <a href="https://codeforces.com/profile/{{ analysis.handle|urlencode }}" target="_blank" rel="noopener noreferrer" class="link ltr">{{ analysis.handle }}</a>
+        <span class="sr-only">{% translate "ملفك على Codeforces" %} {% translate "(بيفتح في تاب جديد)" %}</span>
+      </h1>
+      <dl class="mt-4 grid grid-cols-2 gap-4">
+        <div class="rounded-xl bg-paper p-4">
+          <dt class="text-start text-sm text-slate-600">
+            {% translate "المستوى" %}{% if not analysis.is_rated %} <span class="text-xs">({% translate "تقديري" %})</span>{% endif %}
+          </dt>
+          <dd class="mt-1 text-start text-2xl font-bold"><span class="ltr">{{ analysis.rating }}</span></dd>
+        </div>
+        <div class="rounded-xl bg-paper p-4">
+          <dt class="text-start text-sm text-slate-600">{% translate "مسائل اتحلّت" %}</dt>
+          <dd class="mt-1 text-start text-2xl font-bold"><span class="ltr">{{ analysis.solved_count }}</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    {# ---------- Weakest topics + problems ---------- #}
+    <section class="mt-8" aria-labelledby="weak-title">
+      <h2 id="weak-title" class="text-start text-xl font-bold">{% translate "أضعف مواضيعك" %}</h2>
+
+      {% if analysis.topics %}
+        <div class="mt-4 grid gap-4 lg:grid-cols-3">
+          {% for topic, recs in analysis.topics %}
+            <article class="card flex flex-col">
+              <p class="text-start text-sm font-bold text-teal-dark"><span class="ltr">0{{ forloop.counter }}</span></p>
+              <h3 class="mt-1 text-start text-lg font-bold"><span class="ltr">{{ topic.tag }}</span></h3>
+
+              <ul class="mt-2 space-y-1 text-start text-sm text-slate-600">
+                {% for reason in topic.reasons %}
+                  <li>{% include "partials/weakness_reason.html" with reason=reason %}</li>
+                {% endfor %}
+              </ul>
+
+              <h4 class="mt-4 text-start text-sm font-bold">{% translate "اتمرّن على دول" %}</h4>
+              {% if recs %}
+                <ol class="mt-2 space-y-2">
+                  {% for r in recs %}
+                    <li>
+                      <a href="{{ r.url }}" target="_blank" rel="noopener noreferrer"
+                         class="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-slate-200 px-3 py-2 hover:border-teal-dark">
+                        <span class="text-start">
+                          <span class="block font-bold"><span class="ltr">{{ r.name }}</span></span>
+                          <span class="block text-xs text-slate-600"><span class="ltr">{{ r.key }}</span> · {% blocktranslate with n=r.solved_count %}حلّها {{ n }}{% endblocktranslate %}</span>
+                        </span>
+                        <span class="shrink-0 rounded-lg bg-paper px-2 py-1 text-sm font-bold"><span class="ltr">{{ r.rating }}</span></span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ol>
+              {% else %}
+                <p class="mt-2 text-start text-sm text-slate-600">{% translate "مفيش مسائل مناسبة للموضوع ده في مستواك دلوقتي." %}</p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="card mt-4 text-start text-slate-600">{% translate "لسه محاولاتك في مستواك قليلة، فمش قادرين نحدد نقط ضعفك. حل كام مسألة وارجع تاني." %}</p>
+      {% endif %}
+    </section>
+
+    {# ---------- Chart ---------- #}
+    <div class="mt-8">
+      {% include "partials/weakness_chart.html" with chart=analysis.chart %}
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}
