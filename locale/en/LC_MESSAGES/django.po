@@ -35,3 +35,65 @@ msgstr "Failed"
 
 msgid "لسه مفيش محاولات كفاية عشان نرسم"
 msgstr "Not enough attempts yet to draw a chart"
+
+
+
+msgid "درب"
+msgstr "Darb"
+
+msgid "درب بيحلل محاولاتك على Codeforces ويرشحلك مسائل تقوّي نقط ضعفك."
+msgstr "Darb analyses your Codeforces attempts and recommends problems that fix your weak topics."
+
+msgid "انتقل للمحتوى"
+msgstr "Skip to content"
+
+msgid "القائمة الرئيسية"
+msgstr "Main menu"
+
+msgid "لوحتي"
+msgstr "My dashboard"
+
+msgid "خروج"
+msgstr "Log out"
+
+msgid "تسجيل الدخول"
+msgstr "Log in"
+
+msgid "درب · فريق LOGICORE"
+msgstr "Darb · Team LOGICORE"
+
+msgid "هاكاثون BATU ICPC 2026"
+msgstr "BATU ICPC Hackathon 2026"
+
+msgid "اعرف نقط ضعفك واتمرّن صح"
+msgstr "Find your weak spots and practise the right problems"
+
+msgid "درب بيحلل محاولاتك على Codeforces، ويقولك أضعف مواضيع في مستواك، ويرشحلك مسائل تبدأ بيها."
+msgstr "Darb analyses your Codeforces attempts, shows your weakest topics at your level, and recommends problems to start with."
+
+msgid "روح للوحتك"
+msgstr "Go to your dashboard"
+
+msgid "ابدأ دلوقتي"
+msgstr "Get started"
+
+msgid "إزاي بيشتغل؟"
+msgstr "How does it work?"
+
+msgid "اربط حسابك"
+msgstr "Link your account"
+
+msgid "اكتب الـ handle بتاعك على Codeforces وأكّد إنه بتاعك."
+msgstr "Enter your Codeforces handle and confirm it is yours."
+
+msgid "اعرف ضعفك"
+msgstr "See your weak spots"
+
+msgid "بنقارن محاولاتك في المسائل اللي في مستواك ونطلعلك أضعف 3 مواضيع."
+msgstr "We compare your attempts on problems at your level and show your 3 weakest topics."
+
+msgid "اتمرّن"
+msgstr "Practise"
+
+msgid "5 مسائل لكل موضوع، أصعب منك بشوية، واتحلّت كتير قبل كده."
+msgstr "5 problems per topic, a little above your level, each solved by many people before."

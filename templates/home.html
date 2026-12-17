@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<section class="bg-ink pb-16 pt-10 text-paper sm:pb-24 sm:pt-16">
+  <div class="page">
+    <h1 class="max-w-2xl text-start text-3xl font-bold leading-tight sm:text-5xl">
+      {% translate "اعرف نقط ضعفك واتمرّن صح" %}
+    </h1>
+    <p class="mt-4 max-w-xl text-start text-lg text-slate-300">
+      {% translate "درب بيحلل محاولاتك على Codeforces، ويقولك أضعف مواضيع في مستواك، ويرشحلك مسائل تبدأ بيها." %}
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {% if user.is_authenticated %}
+        <a href="/me/" class="btn bg-goal text-ink hover:bg-paper">{% translate "روح للوحتك" %}</a>
+      {% else %}
+        <a href="{% url 'account_login' %}" class="btn bg-goal text-ink hover:bg-paper">{% translate "ابدأ دلوقتي" %}</a>
+      {% endif %}
+      <a href="#how" class="btn border border-slate-600 text-paper hover:border-teal-light hover:text-teal-light">{% translate "إزاي بيشتغل؟" %}</a>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="page py-12 sm:py-16" aria-labelledby="how-title">
+  <h2 id="how-title" class="text-start text-2xl font-bold">{% translate "إزاي بيشتغل؟" %}</h2>
+  <ol class="mt-6 grid gap-4 sm:grid-cols-3">
+    <li class="card">
+      <p class="ltr text-start text-sm font-bold text-teal-dark">01</p>
+      <h3 class="mt-2 text-start text-lg font-bold">{% translate "اربط حسابك" %}</h3>
+      <p class="mt-2 text-start text-slate-600">{% translate "اكتب الـ handle بتاعك على Codeforces وأكّد إنه بتاعك." %}</p>
+    </li>
+    <li class="card">
+      <p class="ltr text-start text-sm font-bold text-teal-dark">02</p>
+      <h3 class="mt-2 text-start text-lg font-bold">{% translate "اعرف ضعفك" %}</h3>
+      <p class="mt-2 text-start text-slate-600">{% translate "بنقارن محاولاتك في المسائل اللي في مستواك ونطلعلك أضعف 3 مواضيع." %}</p>
+    </li>
+    <li class="card">
+      <p class="ltr text-start text-sm font-bold text-teal-dark">03</p>
+      <h3 class="mt-2 text-start text-lg font-bold">{% translate "اتمرّن" %}</h3>
+      <p class="mt-2 text-start text-slate-600">{% translate "5 مسائل لكل موضوع، أصعب منك بشوية، واتحلّت كتير قبل كده." %}</p>
+    </li>
+  </ol>
+</section>
+{% endblock %}
