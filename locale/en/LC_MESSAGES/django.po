@@ -20,3 +20,18 @@ msgstr "A core topic for your level that you haven't practised yet"
 #: templates/partials/weakness_reason.html
 msgid "موضوع أساسي: حلّيت %(n)s بس في مستواك"
 msgstr "Core topic: only %(n)s solved near your level"
+
+msgid "المواضيع: اتحلّت ولا لأ"
+msgstr "Topics: solved vs failed"
+
+msgid "رسمة بتقارن المسائل اللي اتحلّت واللي فشلت في كل موضوع"
+msgstr "Chart comparing solved and failed problems for each topic"
+
+msgid "اتحلّت"
+msgstr "Solved"
+
+msgid "فشلت"
+msgstr "Failed"
+
+msgid "لسه مفيش محاولات كفاية عشان نرسم"
+msgstr "Not enough attempts yet to draw a chart"
