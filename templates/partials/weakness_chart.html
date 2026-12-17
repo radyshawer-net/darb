@@ -1,0 +1,29 @@
+{% load i18n static %}
+{% comment %}
+  Weakness chart (solved vs failed per topic).
+  Usage in the dashboard template:
+    {% include "partials/weakness_chart.html" with chart=analysis.chart %}
+  where analysis = analysis.service.get_student_analysis(handle).
+{% endcomment %}
+<section class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6" aria-labelledby="weakness-chart-title">
+  <h2 id="weakness-chart-title" class="text-start text-lg font-bold text-slate-900">
+    {% translate "المواضيع: اتحلّت ولا لأ" %}
+  </h2>
+
+  {% if chart.labels %}
+    <div class="relative mt-4 h-72">
+      <canvas id="weakness-chart"
+              role="img"
+              aria-label="{% translate 'رسمة بتقارن المسائل اللي اتحلّت واللي فشلت في كل موضوع' %}"
+              data-label-solved="{% translate 'اتحلّت' %}"
+              data-label-failed="{% translate 'فشلت' %}"></canvas>
+    </div>
+    {{ chart|json_script:"weakness-chart-data" }}
+    <script src="{% static 'js/vendor/chart.umd.js' %}" defer></script>
+    <script src="{% static 'js/dashboard-chart.js' %}" defer></script>
+  {% else %}
+    <p class="mt-4 text-start text-slate-600">
+      {% translate "لسه مفيش محاولات كفاية عشان نرسم" %}
+    </p>
+  {% endif %}
+</section>
