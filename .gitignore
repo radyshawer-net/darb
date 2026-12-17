@@ -27,3 +27,16 @@ node_modules/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Secrets (more)
+.env.*
+!.env.example
+judge_*
+!judge_*.pub
+
+# Local data
+darb-fixtures/
+
+# Tailwind standalone binary
+tailwindcss
+tailwindcss.exe
