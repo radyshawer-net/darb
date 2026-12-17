@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", system-ui, sans-serif;
+
+  /* Dark: header and hero */
+  --color-night: #0B1220;
+  --color-deep:  #0F2A47;
+
+  /* Teal: buttons and main accents */
+  --color-tide:  #0F766E;
+  --color-teal:  #14B8A6;
+  --color-mint:  #5EEAD4;
+
+  /* Light backgrounds */
+  --color-foam:  #F3F8FB;
+
+  /* Amber: weak topics and "you are here" */
+  --color-amber:      #F59E0B;
+  --color-amber-soft: #FEF3C7;
+
+  /* Red: inactive students only */
+  --color-danger:      #DC2626;
+  --color-danger-soft: #FEE2E2;
+}
