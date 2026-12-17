@@ -95,3 +95,33 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Form fields (allauth pages and our own forms) ----------
+ * Wrap fields in .aa-fields (templates/allauth/elements/fields.html does it).
+ */
+@layer components {
+  .aa-fields label {
+    @apply mb-1 block text-start text-sm font-bold text-ink;
+  }
+
+  .aa-fields input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  .aa-fields textarea,
+  .aa-fields select {
+    @apply block min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-base text-ink placeholder:text-slate-400 focus:border-teal-dark;
+  }
+
+  /* Emails and codes are typed left-to-right even on Arabic pages. */
+  .aa-fields input[type="email"],
+  .aa-fields input[name="code"] {
+    direction: ltr;
+  }
+
+  .aa-fields input[type="checkbox"],
+  .aa-fields input[type="radio"] {
+    @apply size-5 accent-teal-dark;
+  }
+
+  .errorlist {
+    @apply mt-1 text-start text-sm text-red-700;
+  }
+}

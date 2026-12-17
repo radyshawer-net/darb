@@ -1,0 +1,29 @@
+{% comment %}
+  Renders every field of an allauth form with Darb styling
+  (allauth's default is form.as_p). Input styling lives in input.css (.aa-fields).
+{% endcomment %}
+<div class="aa-fields flex flex-col gap-4">
+  {% if attrs.form.non_field_errors %}
+    <div role="alert" class="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+      {{ attrs.form.non_field_errors }}
+    </div>
+  {% endif %}
+  {% for f in attrs.form %}
+    {% if f.is_hidden %}
+      {{ f }}
+    {% else %}
+      <div>
+        {% if f.widget_type == "checkbox" %}
+          <label class="flex items-center gap-2">{{ f }} <span>{{ f.label }}</span></label>
+        {% else %}
+          <label for="{{ f.id_for_label }}" class="{% if attrs.unlabeled %}sr-only{% endif %}">{{ f.label }}</label>
+          {{ f }}
+        {% endif %}
+        {% if f.help_text %}
+          <p class="mt-1 text-start text-sm text-slate-600">{{ f.help_text|safe }}</p>
+        {% endif %}
+        {{ f.errors }}
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
