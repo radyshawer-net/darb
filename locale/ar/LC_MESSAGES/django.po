@@ -335,3 +335,69 @@ msgstr "اللينك سرّي وصعب يتخمّن. لو اتسرّب، اعم�
 
 msgid "Shared weak spots appear as soon as 3 students join."
 msgstr "نقط الضعف المشتركة بتظهر أول ما 3 طلبة ينضموا."
+
+msgid "Know your weak spots"
+msgstr "اعرف نقط ضعفك"
+
+msgid "BATU ICPC training platform"
+msgstr "منصة تدريب نادي BATU ICPC"
+
+msgid "Know your weak spots in competitive programming, and start fixing them today"
+msgstr "اعرف نقط ضعفك في البرمجة التنافسية، وابدأ تحلّها النهارده"
+
+msgid "Darb analyzes your Codeforces account, tells you which topics need practice, and suggests problems right at your level."
+msgstr "درب بيحلّل حسابك على Codeforces، ويقولك أنهي مواضيع محتاجة تدريب، ويقترحلك مسائل على قد مستواك بالظبط."
+
+msgid "Sign in with GitHub"
+msgstr "ادخل بحساب GitHub"
+
+msgid "See how it works"
+msgstr "شوف إزاي بيشتغل"
+
+msgid "We only read public data from your account. No password needed."
+msgstr "بنقرا الداتا العامة بس من حسابك. مش محتاجين أي باسورد."
+
+msgid "Your weakest topics"
+msgstr "أضعف مواضيعك"
+
+msgid "Weakest"
+msgstr "الأضعف"
+
+msgid "Failed in 3 of 4 problems at your level"
+msgstr "فشلت في 3 من 4 مسائل في مستواك"
+
+msgid "+ 5 suggested problems per topic"
+msgstr "+ 5 مسائل مقترحة لكل موضوع"
+
+msgid "3 steps only"
+msgstr "3 خطوات بس"
+
+msgid "Link your account"
+msgstr "اربط حسابك"
+
+msgid "Type your Codeforces handle and confirm it is yours with one small submission."
+msgstr "اكتب الـ handle بتاعك على Codeforces، وأكّد إنه بتاعك بـ submission واحدة صغيرة."
+
+msgid "We analyze your attempts"
+msgstr "نحلّل محاولاتك"
+
+msgid "We find the problems you fail at, the topics you avoid, and the ones you have not practiced yet."
+msgstr "بنبص على المسائل اللي بتفشل فيها، والمواضيع اللي بتتجنبها، واللي لسه متدربتش عليها."
+
+msgid "Practice what fits"
+msgstr "اتدرّب على المناسب"
+
+msgid "Problems a bit harder than your level, in the topics you need, that you have not solved before."
+msgstr "مسائل أصعب منك بشوية، في المواضيع اللي محتاجاها، ومن غير مسائل حليتها قبل كده."
+
+msgid "For coaches"
+msgstr "للمدرّبين"
+
+msgid "Know what your group needs to learn in the next session"
+msgstr "اعرف مجموعتك محتاجة تتعلم إيه في السيشن الجاية"
+
+msgid "Create a group, send the invite link to your students, and see their shared weak spots and progress on one page."
+msgstr "اعمل مجموعة، وابعت لينك الدعوة للطلبة، وشوف نقط الضعف المشتركة بينهم وتقدّم كل واحد في صفحة واحدة."
+
+msgid "Create a group"
+msgstr "اعمل مجموعة"
