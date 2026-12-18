@@ -260,3 +260,78 @@ msgstr "افتح المسألة"
 
 msgid "+ constructive algorithms problems in the same format"
 msgstr "+ مسائل constructive algorithms بنفس الشكل"
+
+msgid "Join the group"
+msgstr "انضم للمجموعة"
+
+msgid "[Coach name] invites you to join"
+msgstr "[اسم المدرّب] بيدعوك تنضم لـ"
+
+msgid "8 students in the group"
+msgstr "8 طلبة في المجموعة"
+
+msgid "The coach will see:"
+msgstr "المدرّب هيشوف عنك:"
+
+msgid "Your Codeforces handle and rating"
+msgstr "الـ handle والـ rating بتوعك على Codeforces"
+
+msgid "The number of problems you solved and your last activity"
+msgstr "عدد المسائل اللي حلّيتها، وآخر نشاط"
+
+msgid "Your 3 weakest topics"
+msgstr "أضعف 3 مواضيع عندك"
+
+msgid "They will not see your email, and you can leave the group any time from settings."
+msgstr "ومش هيشوفوا الإيميل بتاعك، وتقدر تخرج من المجموعة في أي وقت من الإعدادات."
+
+msgid "No thanks"
+msgstr "لا شكرًا"
+
+msgid "If you have not linked Codeforces yet, we will ask you to link it after you press Join."
+msgstr "لو لسه مربطتش حساب Codeforces، هنطلب منك تربطه الأول بعد ما تضغط \"انضم\"."
+
+msgid "New group"
+msgstr "مجموعة جديدة"
+
+msgid "Back to my groups"
+msgstr "رجوع لمجموعاتي"
+
+msgid "Group name"
+msgstr "اسم المجموعة"
+
+msgid "Description (optional)"
+msgstr "وصف (اختياري)"
+
+msgid "e.g. first-year students, training every Sunday at 7"
+msgstr "مثلًا: طلبة سنة أولى، تدريب كل أحد الساعة 7"
+
+msgid "Invite link stays active for"
+msgstr "لينك الدعوة يفضل شغال لمدة"
+
+msgid "1 day"
+msgstr "يوم"
+
+msgid "7 days"
+msgstr "7 أيام"
+
+msgid "30 days"
+msgstr "30 يوم"
+
+msgid "Create group"
+msgstr "اعمل المجموعة"
+
+msgid "After you create it"
+msgstr "بعد ما تعملها"
+
+msgid "Send this link to the students"
+msgstr "ابعت اللينك ده للطلبة"
+
+msgid "Any student who opens the link sees the group name and your name, and chooses whether to join."
+msgstr "أي طالب يفتح اللينك هيشوف اسم المجموعة واسمك، ويختار ينضم ولا لأ."
+
+msgid "The link is secret and hard to guess. If it leaks, make a new link and the old one stops working."
+msgstr "اللينك سرّي وصعب يتخمّن. لو اتسرّب، اعمل لينك جديد والقديم يبطل يشتغل."
+
+msgid "Shared weak spots appear as soon as 3 students join."
+msgstr "نقط الضعف المشتركة بتظهر أول ما 3 طلبة ينضموا."
