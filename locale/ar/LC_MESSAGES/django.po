@@ -95,3 +95,30 @@ msgstr "تحقّق"
 
 msgid "Darb reads only the public data from your account (problems and rating). We will never ask for your Codeforces password."
 msgstr "درب بيقرا الداتا العامة بس من حسابك (المسائل والـ rating). مش هنطلب الباسورد بتاع Codeforces أبدًا."
+
+msgid "Analyzing your account"
+msgstr "بنحلّل حسابك"
+
+msgid "The first time takes a minute or two, because Codeforces allows one request every two seconds. This page will update by itself when we finish."
+msgstr "أول مرة بتاخد دقيقة أو اتنين، لأن Codeforces بيسمح بطلب واحد كل ثانيتين. الصفحة هتتحدّث لوحدها أول ما نخلص."
+
+msgid "We fetched your account data and rating"
+msgstr "جبنا بيانات حسابك والـ rating"
+
+msgid "Done"
+msgstr "خلص"
+
+msgid "Fetching all your submissions"
+msgstr "بنجيب كل محاولاتك (submissions)"
+
+msgid "In progress..."
+msgstr "جاري..."
+
+msgid "Analyzing your weak topics and picking problems"
+msgstr "بنحلّل نقط ضعفك ونختار المسائل"
+
+msgid "Waiting"
+msgstr "مستني"
+
+msgid "You can close this page and come back later, the analysis will finish on its own."
+msgstr "ممكن تقفل الصفحة وترجع بعدين، التحليل هيكمّل لوحده."
