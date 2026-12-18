@@ -21,7 +21,7 @@
         <p class="text-start text-sm font-bold text-teal-light">{% translate "اقتراح للسيشن الجاية" %}</p>
         {% if summary.suggestion %}
           <h2 id="next-title" class="mt-2 text-start text-2xl font-bold leading-snug sm:text-3xl">
-            {% blocktranslate with tag=summary.suggestion.tag lo=summary.suggestion.lo hi=summary.suggestion.hi %}اشرح {{ tag }} بمسائل في حدود {{ lo }}–{{ hi }}{% endblocktranslate %}
+            {% blocktranslate with tag=summary.suggestion.tag lo=summary.suggestion.lo hi=summary.suggestion.hi %}اشرح {{ tag }} بمسائل في حدود <span class="ltr whitespace-nowrap">{{ lo }}–{{ hi }}</span>{% endblocktranslate %}
           </h2>
           <p class="mt-2 text-start text-slate-300">
             {% blocktranslate with n=summary.suggestion.count total=summary.total %}{{ n }} من {{ total }} طلبة عندهم ضعف فيه، وده أكتر موضوع مشترك في المجموعة.{% endblocktranslate %}
