@@ -1,0 +1,15 @@
+{% load i18n %}{% comment %}
+Header links. Used twice in base.html: the desktop header and the mobile side menu.
+Pass link_class and logout_class for each place.
+{% endcomment %}{% if user.is_authenticated %}
+<a href="/me/" class="{{ link_class }}">{% translate "لوحتي" %}</a>
+{% if user.role == "coach" %}
+<a href="{% url 'groups' %}" class="{{ link_class }}">{% translate "مجموعاتي" %}</a>
+{% endif %}
+<form method="post" action="{% url 'account_logout' %}">
+  {% csrf_token %}
+  <button type="submit" class="{{ logout_class }}">{% translate "خروج" %}</button>
+</form>
+{% else %}
+<a href="{% url 'account_login' %}" class="{{ link_class }}">{% translate "تسجيل الدخول" %}</a>
+{% endif %}
