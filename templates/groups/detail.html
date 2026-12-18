@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% comment %}
+  Coach view of one group. Layout idea by Salma (base/salma): a "next session"
+  suggestion, the weak topics the group shares, then students, least active first.
+  Bars are SVG (attributes, not inline style) because the CSP blocks style="".
+{% endcomment %}
+
+{% block title %}{{ group.name }} · {% translate "درب" %}{% endblock %}
+
+{% block content %}
+{% get_current_language_bidi as bidi %}
+<div class="page py-8 sm:py-12">
+  <a href="{% url 'groups' %}" class="link text-sm">{% translate "كل مجموعاتي" %}</a>
+  <h1 class="mt-2 text-start text-2xl font-bold">{{ group.name }}</h1>
+
+  {% if rows %}
+    {# ---------- Overview ---------- #}
+    <div class="mt-6 grid gap-4 lg:grid-cols-2">
+      <section class="rounded-2xl bg-ink p-5 text-paper sm:p-6" aria-labelledby="next-title">
+        <p class="text-start text-sm font-bold text-teal-light">{% translate "اقتراح للسيشن الجاية" %}</p>
+        {% if summary.suggestion %}
+          <h2 id="next-title" class="mt-2 text-start text-2xl font-bold leading-snug sm:text-3xl">
+            {% blocktranslate with tag=summary.suggestion.tag lo=summary.suggestion.lo hi=summary.suggestion.hi %}اشرح {{ tag }} بمسائل في حدود {{ lo }}–{{ hi }}{% endblocktranslate %}
+          </h2>
+          <p class="mt-2 text-start text-slate-300">
+            {% blocktranslate with n=summary.suggestion.count total=summary.total %}{{ n }} من {{ total }} طلبة عندهم ضعف فيه، وده أكتر موضوع مشترك في المجموعة.{% endblocktranslate %}
+          </p>
+        {% else %}
+          <h2 id="next-title" class="mt-2 text-start text-xl font-bold">{% translate "لسه مفيش بيانات كفاية لاقتراح" %}</h2>
+          <p class="mt-2 text-start text-slate-300">{% translate "الاقتراح بيظهر لما تحليل الطلبة يجهز." %}</p>
+        {% endif %}
+        <div class="mt-6 flex flex-wrap gap-8">
+          <div>
+            <p class="text-start text-4xl font-bold"><span class="ltr">{{ summary.solved_week }}</span></p>
+            <p class="mt-1 text-start text-sm text-slate-300">{% translate "مسألة اتحلت الأسبوع ده" %}</p>
+          </div>
+          <div>
+            <p class="text-start text-4xl font-bold"><span class="ltr">{{ summary.active_week }} / {{ summary.total }}</span></p>
+            <p class="mt-1 text-start text-sm text-slate-300">{% translate "نشطين آخر 7 أيام" %}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="common-title">
+        <h2 id="common-title" class="text-start text-xl font-bold">{% translate "نقط الضعف المشتركة" %}</h2>
+        <p class="mt-1 text-start text-sm text-slate-600">{% translate "كام طالب الموضوع ده من ضمن أضعف 3 عندهم." %}</p>
+        {% if summary.common %}
+          <ul class="mt-5 space-y-3">
+            {% for c in summary.common %}
+              <li class="grid grid-cols-[7rem_1fr_3rem] items-center gap-3">
+                <span class="text-start text-sm"><span class="ltr">{{ c.tag }}</span></span>
+                <svg viewBox="0 0 100 8" preserveAspectRatio="none" class="h-3 w-full" role="img"
+                     aria-label="{{ c.tag }}: {{ c.count }} / {{ summary.total }}">
+                  <rect x="0" y="0" width="100" height="8" rx="4" fill="#F1F5F9"></rect>
+                  <rect x="{% if bidi %}{{ c.x_end }}{% else %}0{% endif %}" y="0" width="{{ c.pct }}" height="8" rx="4"
+                        fill="{% if forloop.first %}#F59E0B{% else %}#0F766E{% endif %}"></rect>
+                </svg>
+                <span class="text-end text-sm text-slate-600"><span class="ltr">{{ c.count }} / {{ summary.total }}</span></span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="mt-4 text-start text-sm text-slate-600">{% translate "لسه بنجيب بيانات الطلبة من Codeforces." %}</p>
+        {% endif %}
+      </section>
+    </div>
+
+    {# ---------- Students ---------- #}
+    <section class="card mt-6 p-0 sm:p-0" aria-labelledby="members-title">
+      <div class="flex flex-wrap items-center justify-between gap-2 p-4 sm:p-6">
+        <h2 id="members-title" class="text-start text-xl font-bold">
+          {% translate "الطلبة" %} <span class="ltr text-slate-500">({{ rows|length }})</span>
+        </h2>
+        <p class="text-sm text-slate-500">{% translate "الترتيب: الأقل نشاطاً الأول" %}</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[40rem] text-sm">
+          <thead class="bg-paper text-slate-600">
+            <tr>
+              <th scope="col" class="px-4 py-3 text-start font-normal sm:px-6">{% translate "الطالب" %}</th>
+              <th scope="col" class="px-4 py-3 text-start font-normal">{% translate "المستوى" %}</th>
+              <th scope="col" class="px-4 py-3 text-start font-normal">{% translate "اتحل الأسبوع ده" %}</th>
+              <th scope="col" class="px-4 py-3 text-start font-normal">{% translate "أضعف موضوع" %}</th>
+              <th scope="col" class="px-4 py-3 text-start font-normal sm:px-6">{% translate "آخر نشاط" %}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {% for row in rows %}
+              {% with a=row.analysis %}
+              <tr>
+                <th scope="row" class="px-4 py-3 text-start sm:px-6">
+                  <a href="{% url 'group_student' group.pk row.member.handle %}" class="link"><span class="ltr">{{ row.member.handle }}</span></a>
+                </th>
+                <td class="px-4 py-3 text-start">
+                  {% if a and not a.syncing %}<span class="ltr">{{ a.rating }}</span>{% else %}<span class="text-slate-400">—</span>{% endif %}
+                </td>
+                <td class="px-4 py-3 text-start font-bold {% if row.solved_week == 0 %}text-red-700{% endif %}">
+                  <span class="ltr">{{ row.solved_week }}</span>
+                </td>
+                <td class="px-4 py-3 text-start">
+                  {% if a and not a.syncing and a.weakest %}
+                    <span class="rounded-full bg-amber-100 px-3 py-1"><span class="ltr">{{ a.weakest.0.tag }}</span></span>
+                  {% elif a and not a.syncing %}
+                    <span class="text-slate-400">—</span>
+                  {% else %}
+                    <span class="text-slate-500">{% translate "بنجيب بياناته" %}</span>
+                  {% endif %}
+                </td>
+                <td class="px-4 py-3 text-start sm:px-6 {% if row.inactive %}text-red-700{% else %}text-slate-600{% endif %}">
+                  {% if row.last_active %}
+                    {% blocktranslate with t=row.last_active|timesince %}من {{ t }}{% endblocktranslate %}
+                  {% else %}
+                    {% translate "مفيش محاولات لسه" %}
+                  {% endif %}
+                </td>
+              </tr>
+              {% endwith %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% else %}
+    <p class="card mt-6 text-start text-slate-600">{% translate "لسه محدش انضم. ابعت لينك الدعوة للطلبة." %}</p>
+  {% endif %}
+
+  {# ---------- Invite link ---------- #}
+  <section class="card aa-fields mt-6" aria-labelledby="invite-title">
+    <h2 id="invite-title" class="text-start text-lg font-bold">{% translate "لينك الدعوة" %}</h2>
+    <p class="mt-1 text-start text-sm text-slate-600">{% translate "أي حد معاه اللينك ده يقدر ينضم، فابعته لطلبة المجموعة بس." %}</p>
+    <div class="mt-3 flex flex-col gap-3 sm:flex-row">
+      <label for="invite-url" class="sr-only">{% translate "لينك الدعوة" %}</label>
+      <input id="invite-url" type="text" readonly value="{{ invite_url }}" dir="ltr" class="flex-1">
+      <button type="button" class="btn-ghost" data-copy="invite-url" data-done="{% translate 'اتنسخ' %}">{% translate "انسخ اللينك" %}</button>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/copy-link.js' %}" defer></script>
+{% endblock %}

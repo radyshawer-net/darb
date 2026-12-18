@@ -173,6 +173,156 @@ msgid "لسه محاولاتك في مستواك قليلة، فمش قادري�
 msgstr "You have few attempts at your level so far, so we cannot spot weak topics yet. Solve a few problems and come back."
 
 
+msgid "الانضمام لمجموعة"
+msgstr "Join a group"
+
+msgid "دعوة لمجموعة"
+msgstr "Group invitation"
+
+msgid "عشان تنضم للمجموعة، لازم تربط حساب Codeforces بتاعك الأول."
+msgstr "To join this group, link your Codeforces account first."
+
+msgid "إنت عضو في المجموعة دي بالفعل."
+msgstr "You are already a member of this group."
+
+msgid "لما تنضم، مدرب المجموعة هيشوف الـ handle بتاعك، ومستواك، وعدد المسائل اللي حلّيتها، وأضعف مواضيعك، وآخر محاولة ليك."
+msgstr "When you join, the group's coach will see your handle, rating, number of solved problems, weakest topics and your last attempt."
+
+msgid "انضم للمجموعة"
+msgstr "Join the group"
+
+msgid "مجموعاتي"
+msgstr "My groups"
+
+msgid "الصفحة دي للمدربين"
+msgstr "This page is for coaches"
+
+msgid "لو إنت مدرب، كلّم فريق درب عشان يفعّلولك حساب المدرب."
+msgstr "If you are a coach, contact the Darb team to enable your coach account."
+
+msgid "اسم المجموعة الجديدة"
+msgstr "New group name"
+
+msgid "مثلاً: مستوى أول — ديسمبر"
+msgstr "e.g. Level 1 — December"
+
+msgid "اعمل مجموعة"
+msgstr "Create group"
+
+msgid "الطلبة"
+msgstr "Students"
+
+msgid "لسه معندكش مجموعات. اعمل واحدة وابعت لينك الدعوة للطلبة."
+msgstr "You have no groups yet. Create one and send the invite link to your students."
+
+msgid "كل مجموعاتي"
+msgstr "All my groups"
+
+msgid "لينك الدعوة"
+msgstr "Invite link"
+
+msgid "أي حد معاه اللينك ده يقدر ينضم، فابعته لطلبة المجموعة بس."
+msgstr "Anyone with this link can join, so share it only with your group's students."
+
+msgid "اتنسخ"
+msgstr "Copied"
+
+msgid "انسخ اللينك"
+msgstr "Copy link"
+
+msgid "لسه بنجيب بياناته من Codeforces."
+msgstr "Still fetching their data from Codeforces."
+
+msgid "أضعف مواضيعه"
+msgstr "Weakest topics"
+
+#, python-format
+msgid "آخر محاولة من %(t)s"
+msgstr "Last attempt %(t)s ago"
+
+msgid "مفيش محاولات لسه"
+msgstr "No attempts yet"
+
+msgid "لسه محدش انضم. ابعت لينك الدعوة للطلبة."
+msgstr "Nobody has joined yet. Send the invite link to your students."
+
+msgid "اكتب اسم للمجموعة (لحد 100 حرف)."
+msgstr "Enter a group name (up to 100 characters)."
+
+msgid "وصلت للحد الأقصى من المجموعات."
+msgstr "You have reached the maximum number of groups."
+
+msgid "المجموعة اتعملت. ابعت لينك الدعوة للطلبة."
+msgstr "Group created. Send the invite link to your students."
+
+#, python-format
+msgid "انضميت لمجموعة %(name)s."
+msgstr "You joined %(name)s."
+
+msgid "رجوع للمجموعة"
+msgstr "Back to the group"
+
+msgid "دي مجموعتك إنت. ابعت اللينك ده للطلبة عشان ينضموا."
+msgstr "This is your own group. Send this link to your students so they can join."
+
+msgid "لوحة المجموعة"
+msgstr "Group page"
+
+
+msgid "اقتراح للسيشن الجاية"
+msgstr "Suggestion for the next session"
+
+#, python-format
+msgid "اشرح %(tag)s بمسائل في حدود %(lo)s–%(hi)s"
+msgstr "Teach %(tag)s with problems rated %(lo)s–%(hi)s"
+
+#, python-format
+msgid "%(n)s من %(total)s طلبة عندهم ضعف فيه، وده أكتر موضوع مشترك في المجموعة."
+msgstr "%(n)s of %(total)s students are weak in it, the most shared topic in the group."
+
+msgid "لسه مفيش بيانات كفاية لاقتراح"
+msgstr "Not enough data for a suggestion yet"
+
+msgid "الاقتراح بيظهر لما تحليل الطلبة يجهز."
+msgstr "The suggestion appears once the students' analysis is ready."
+
+msgid "مسألة اتحلت الأسبوع ده"
+msgstr "problems solved this week"
+
+msgid "نشطين آخر 7 أيام"
+msgstr "active in the last 7 days"
+
+msgid "نقط الضعف المشتركة"
+msgstr "Shared weak topics"
+
+msgid "كام طالب الموضوع ده من ضمن أضعف 3 عندهم."
+msgstr "How many students have this topic among their 3 weakest."
+
+msgid "لسه بنجيب بيانات الطلبة من Codeforces."
+msgstr "Still fetching the students' data from Codeforces."
+
+msgid "الترتيب: الأقل نشاطاً الأول"
+msgstr "Sorted: least active first"
+
+msgid "الطالب"
+msgstr "Student"
+
+msgid "اتحل الأسبوع ده"
+msgstr "Solved this week"
+
+msgid "أضعف موضوع"
+msgstr "Weakest topic"
+
+msgid "آخر نشاط"
+msgstr "Last activity"
+
+msgid "بنجيب بياناته"
+msgstr "Fetching data"
+
+#, python-format
+msgid "من %(t)s"
+msgstr "%(t)s ago"
+
 msgid "أهلاً من درب!"
 msgstr "Hello from Darb!"
 
