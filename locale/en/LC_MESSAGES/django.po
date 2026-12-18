@@ -435,3 +435,30 @@ msgstr "Done! The handle is now linked to your account. We are preparing your an
 
 msgid "إغلاق"
 msgstr "Close"
+
+msgid "ملفه على Codeforces"
+msgstr "Their Codeforces profile"
+
+msgid "أضعف مواضيع الطالب"
+msgstr "The student's weakest topics"
+
+msgid "بنجهز تحليل الطالب"
+msgstr "Preparing the student's analysis"
+
+msgid "بنجيب محاولات الطالب من Codeforces. ده بياخد دقيقة أو اتنين، والصفحة هتتحدث لوحدها."
+msgstr "We are fetching the student's attempts from Codeforces. This takes a minute or two, and the page will refresh by itself."
+
+msgid "محاولات الطالب في مستواه لسه قليلة، فمش قادرين نحدد نقط ضعفه."
+msgstr "The student has too few attempts at their level for us to find weak spots yet."
+
+msgid "فشل في %(failed)s من %(attempted)s مسائل في مستواه"
+msgstr "Failed %(failed)s of %(attempted)s problems at their level"
+
+msgid "موضوع أساسي لمستواه ولسه متدربش عليه"
+msgstr "A core topic for their level that they haven't practised yet"
+
+msgid "موضوع أساسي: حلّ %(n)s بس في مستواه"
+msgstr "Core topic: only %(n)s solved at their level"
+
+msgid "اشرح %(tag)s بمسائل في حدود <span class=\"ltr whitespace-nowrap\">%(lo)s–%(hi)s</span>"
+msgstr "Teach %(tag)s with problems rated <span class=\"ltr whitespace-nowrap\">%(lo)s–%(hi)s</span>"
