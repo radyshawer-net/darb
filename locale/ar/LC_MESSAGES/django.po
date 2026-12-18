@@ -122,3 +122,81 @@ msgstr "مستني"
 
 msgid "You can close this page and come back later, the analysis will finish on its own."
 msgstr "ممكن تقفل الصفحة وترجع بعدين، التحليل هيكمّل لوحده."
+
+msgid "My group"
+msgstr "مجموعتي"
+
+msgid "8 students · created Dec 16"
+msgstr "8 طلبة · اتعملت 16 ديسمبر"
+
+msgid "+ New group"
+msgstr "+ مجموعة جديدة"
+
+msgid "Invite link"
+msgstr "لينك الدعوة"
+
+msgid "Copy"
+msgstr "انسخ"
+
+msgid "Create a new link"
+msgstr "اعمل لينك جديد"
+
+msgid "Suggestion for the next session"
+msgstr "اقتراح للسيشن الجاية"
+
+msgid "Explain"
+msgstr "اشرح"
+
+msgid "with problems rated 800–1000"
+msgstr "بمسائل في حدود 1000–800"
+
+msgid "6 of 8 students are weak in it, and it is the most common weak topic in the group."
+msgstr "6 من 8 طلبة عندهم ضعف فيه، وده أكتر موضوع مشترك في المجموعة."
+
+msgid "problems solved this week"
+msgstr "مسألة اتحلت الأسبوع ده"
+
+msgid "active in the last 7 days"
+msgstr "نشطين آخر 7 أيام"
+
+msgid "Shared weak spots"
+msgstr "نقط الضعف المشتركة"
+
+msgid "How many students have this topic among their 3 weakest."
+msgstr "كام طالب الموضوع ده من ضمن أضعف 3 عندهم."
+
+msgid "Students"
+msgstr "الطلبة"
+
+msgid "Sorted: least active first"
+msgstr "الترتيب: الأقل نشاطًا الأول"
+
+msgid "Student"
+msgstr "الطالب"
+
+msgid "Level"
+msgstr "المستوى"
+
+msgid "Solved this week"
+msgstr "اتحل الأسبوع ده"
+
+msgid "Weakest topic"
+msgstr "أضعف موضوع"
+
+msgid "Last activity"
+msgstr "آخر نشاط"
+
+msgid "9 days ago"
+msgstr "من 9 أيام"
+
+msgid "4 days ago"
+msgstr "من 4 أيام"
+
+msgid "Yesterday"
+msgstr "امبارح"
+
+msgid "Today"
+msgstr "النهارده"
+
+msgid "+ 4 more students · names and numbers here are an example for the design"
+msgstr "+ 4 طلبة كمان · الأسماء والأرقام هنا مثال للتصميم"
