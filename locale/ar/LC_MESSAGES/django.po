@@ -401,3 +401,66 @@ msgstr "اعمل مجموعة، وابعت لينك الدعوة للطلبة، 
 
 msgid "Create a group"
 msgstr "اعمل مجموعة"
+
+msgid "Settings and privacy"
+msgstr "الإعدادات والخصوصية"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Sign-in method"
+msgstr "طريقة الدخول"
+
+msgid "Codeforces account"
+msgstr "حساب Codeforces"
+
+msgid "Verified"
+msgstr "متأكّد"
+
+msgid "My groups"
+msgstr "مجموعاتي"
+
+msgid "Coach: [coach name]"
+msgstr "المدرّب: [اسم المدرّب]"
+
+msgid "Leave group"
+msgstr "اخرج من المجموعة"
+
+msgid "When you leave, the coach will not see any of your data again."
+msgstr "لما تخرج، المدرّب مش هيشوف أي بيانات عنك تاني."
+
+msgid "Your data with us"
+msgstr "بياناتك عندنا"
+
+msgid "We keep"
+msgstr "بنحفظ"
+
+msgid "We do not keep"
+msgstr "مش بنحفظ"
+
+msgid "Your email and name (to sign you in)"
+msgstr "الإيميل والاسم (عشان الدخول)"
+
+msgid "Your Codeforces handle and public attempts"
+msgstr "الـ handle والمحاولات العامة من Codeforces"
+
+msgid "The groups you are in"
+msgstr "المجموعات اللي انت فيها"
+
+msgid "Any password (not GitHub's and not Codeforces')"
+msgstr "أي باسورد (لا بتاع GitHub ولا Codeforces)"
+
+msgid "The code you write in your solutions"
+msgstr "الكود اللي بتكتبه في حلولك"
+
+msgid "Your GitHub repos"
+msgstr "الـ repos بتاعتك على GitHub"
+
+msgid "Download a copy of my data (JSON)"
+msgstr "نزّل نسخة من بياناتي (JSON)"
+
+msgid "Delete my account"
+msgstr "امسح حسابي"
+
+msgid "Your account and all your data will be permanently deleted from Darb, and you will leave all groups. This does not delete anything from Codeforces."
+msgstr "هيتمسح حسابك وكل بياناتك من درب نهائيًا، وهتخرج من كل المجموعات. ده مش بيمسح حاجة من Codeforces."
