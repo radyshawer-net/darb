@@ -356,3 +356,79 @@ msgstr ""
 "the connected accounts page.\n"
 "\n"
 "If this was not you, you can ignore this email."
+
+
+msgid "الخطوات"
+msgstr "Steps"
+
+msgid "الـ handle"
+msgstr "Handle"
+
+msgid "أكّد إنه بتاعك"
+msgstr "Verify it's yours"
+
+msgid "التحليل"
+msgstr "Analysis"
+
+msgid "عشان نتأكد إن الحساب بتاعك فعلاً، ومحدش يقدر يربط حساب حد تاني."
+msgstr "So we know the account is really yours, and nobody can link someone else's."
+
+msgid "الـ handle بتاعك على Codeforces"
+msgstr "Your Codeforces handle"
+
+msgid "كمّل"
+msgstr "Continue"
+
+msgid "ابعت Compilation Error واحد"
+msgstr "Submit one Compilation Error"
+
+msgid "الوقت الباقي"
+msgstr "Time left"
+
+msgid "الوقت خلص"
+msgstr "Time is up"
+
+msgid "افتح المسألة دي على Codeforces:"
+msgstr "Open this problem on Codeforces:"
+
+msgid "ابعت أي كود مش بيعمل compile، مثلاً سطر واحد:"
+msgstr "Submit any code that does not compile, for example one line:"
+
+msgid "ارجع هنا واضغط \"تأكيد\". هندوّر على المحاولة دي في آخر 5 دقايق."
+msgstr "Come back here and press \"Verify\". We will look for that submission in the last 5 minutes."
+
+msgid "ليه Compilation Error؟"
+msgstr "Why a Compilation Error?"
+
+msgid "مش بيأثر على الـ rating ولا الإحصائيات بتاعتك، ومحدش غيرك يقدر يبعته من حسابك."
+msgstr "It does not affect your rating or your stats, and nobody else can submit it from your account."
+
+msgid "غيّر الـ handle"
+msgstr "Change handle"
+
+msgid "تأكيد"
+msgstr "Verify"
+
+msgid "درب بيقرا البيانات العامة بس من حسابك (المسائل والـ rating). عمرنا ما هنطلب الباسوورد بتاعك على Codeforces."
+msgstr "Darb reads only the public data of your account (problems and rating). We will never ask for your Codeforces password."
+
+msgid "الـ handle لازم يكون من 3 لـ 24 حرف (حروف إنجليزي وأرقام و _ . -)."
+msgstr "A handle is 3 to 24 characters (English letters, digits, _ . -)."
+
+msgid "الـ handle ده مش موجود على Codeforces. اتأكد من الكتابة."
+msgstr "This handle does not exist on Codeforces. Check the spelling."
+
+msgid "Codeforces مش بيرد دلوقتي. جرّب كمان دقيقة."
+msgstr "Codeforces is not responding right now. Try again in a minute."
+
+msgid "الـ handle ده مربوط بحساب تاني على درب. لو ده حسابك، كلّم فريق درب."
+msgstr "This handle is already linked to another Darb account. If it is yours, contact the Darb team."
+
+msgid "الوقت خلص. ابدأ من الأول وهنديك مسألة جديدة."
+msgstr "Time is up. Start again and we will give you a new problem."
+
+msgid "لسه ملقيناش الـ Compilation Error. اتأكد إنك بعته على نفس المسألة، واستنى ثواني وجرّب تاني."
+msgstr "We have not found the Compilation Error yet. Make sure you submitted it on the same problem, wait a few seconds and try again."
+
+msgid "تمام! الـ handle بقى مربوط بحسابك. بنجهز تحليلك دلوقتي."
+msgstr "Done! The handle is now linked to your account. We are preparing your analysis."

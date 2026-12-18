@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% comment %}
+  Link a Codeforces handle. Content and steps from Salma's design (base/salma),
+  rebuilt on base.html. Context: step (1|2), error, typed, attempt, problem_name,
+  problem_url, seconds_left.
+{% endcomment %}
+
+{% block title %}{% translate "اربط حساب Codeforces" %} · {% translate "درب" %}{% endblock %}
+
+{% block content %}
+<div class="page py-8 sm:py-12">
+  <div class="mx-auto max-w-3xl">
+
+    <ol class="flex flex-wrap items-center gap-2 text-sm font-bold sm:gap-3" aria-label="{% translate 'الخطوات' %}">
+      <li class="flex items-center gap-2 {% if step == 1 %}text-ink{% else %}text-teal-dark{% endif %}" {% if step == 1 %}aria-current="step"{% endif %}>
+        <span class="grid size-7 place-items-center rounded-full {% if step == 1 %}bg-goal text-ink{% else %}bg-teal-dark text-white{% endif %}"><span class="ltr">1</span></span>
+        {% translate "الـ handle" %}
+      </li>
+      <li aria-hidden="true" class="h-px w-6 bg-slate-300 sm:w-10"></li>
+      <li class="flex items-center gap-2 {% if step == 2 %}text-ink{% else %}text-slate-400{% endif %}" {% if step == 2 %}aria-current="step"{% endif %}>
+        <span class="grid size-7 place-items-center rounded-full {% if step == 2 %}bg-goal text-ink{% else %}bg-slate-200{% endif %}"><span class="ltr">2</span></span>
+        {% translate "أكّد إنه بتاعك" %}
+      </li>
+      <li aria-hidden="true" class="h-px w-6 bg-slate-300 sm:w-10"></li>
+      <li class="flex items-center gap-2 text-slate-400">
+        <span class="grid size-7 place-items-center rounded-full bg-slate-200"><span class="ltr">3</span></span>
+        {% translate "التحليل" %}
+      </li>
+    </ol>
+
+    <h1 class="mt-6 text-start text-2xl font-bold sm:text-3xl">{% translate "اربط حساب Codeforces" %}</h1>
+    <p class="mt-2 text-start text-slate-600">{% translate "عشان نتأكد إن الحساب بتاعك فعلاً، ومحدش يقدر يربط حساب حد تاني." %}</p>
+
+    {% if step == 1 %}
+      <form method="post" class="card aa-fields mt-6 flex flex-col gap-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="start">
+        <label for="handle">{% translate "الـ handle بتاعك على Codeforces" %}</label>
+        <input id="handle" name="handle" type="text" required maxlength="24" autocomplete="off" dir="ltr"
+               value="{{ typed }}" placeholder="tourist" {% if error %}aria-invalid="true" aria-describedby="handle-error"{% endif %}>
+        {% if error %}<p id="handle-error" role="alert" class="text-start text-sm text-red-700">{{ error }}</p>{% endif %}
+        <button type="submit" class="btn-primary sm:self-start">{% translate "كمّل" %}</button>
+      </form>
+
+    {% else %}
+      <section class="card mt-6">
+        <p class="text-start text-sm text-slate-600">{% translate "الـ handle" %}</p>
+        <p class="mt-1 text-start text-lg font-bold"><span class="ltr">{{ attempt.handle }}</span></p>
+      </section>
+
+      <section class="card mt-4 border-2 border-goal" aria-labelledby="ce-title">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="ce-title" class="text-start text-lg font-bold">{% translate "ابعت Compilation Error واحد" %}</h2>
+          <p class="rounded-lg bg-amber-50 px-3 py-1.5 text-sm">
+            {% translate "الوقت الباقي" %}:
+            <strong class="ltr text-lg" data-countdown="{{ seconds_left }}" data-expired="{% translate 'الوقت خلص' %}">{{ seconds_left }}s</strong>
+          </p>
+        </div>
+        <ol class="mt-4 list-inside list-decimal space-y-2 text-start text-slate-700">
+          <li>{% translate "افتح المسألة دي على Codeforces:" %}
+            <a href="{{ problem_url }}" target="_blank" rel="noopener noreferrer" class="link"><span class="ltr">{{ attempt.problem_key }} — {{ problem_name }}</span></a></li>
+          <li>{% translate "ابعت أي كود مش بيعمل compile، مثلاً سطر واحد:" %} <code class="ltr rounded bg-slate-100 px-1.5 py-0.5">darb-verify</code></li>
+          <li>{% translate 'ارجع هنا واضغط "تأكيد". هندوّر على المحاولة دي في آخر 5 دقايق.' %}</li>
+        </ol>
+        <p class="mt-4 rounded-xl bg-paper p-3 text-start text-sm text-slate-600">
+          <strong class="text-ink">{% translate "ليه Compilation Error؟" %}</strong>
+          {% translate "مش بيأثر على الـ rating ولا الإحصائيات بتاعتك، ومحدش غيرك يقدر يبعته من حسابك." %}
+        </p>
+        <div class="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <form method="post" action="{% url 'handle_start' %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="cancel">
+            <button type="submit" class="link text-sm">{% translate "غيّر الـ handle" %}</button>
+          </form>
+          <form method="post" action="{% url 'handle_verify' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary w-full sm:w-auto">{% translate "تأكيد" %}</button>
+          </form>
+        </div>
+      </section>
+    {% endif %}
+
+    <p class="mt-4 text-start text-sm text-slate-600">
+      {% translate "درب بيقرا البيانات العامة بس من حسابك (المسائل والـ rating). عمرنا ما هنطلب الباسوورد بتاعك على Codeforces." %}
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  {% if step == 2 %}<script src="{% static 'js/verify-timer.js' %}" defer></script>{% endif %}
+{% endblock %}
