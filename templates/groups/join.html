@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Join the group" %} · Darb{% endblock %}
+
+{% block main %}
+<main class="relative isolate min-h-[calc(100vh-5rem)] overflow-hidden bg-linear-to-br from-night via-deep to-tide px-4 py-10 sm:py-14">
+  <div class="pointer-events-none absolute -top-24 -end-24 -z-10 size-72 rounded-full bg-teal/25 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-28 -start-24 -z-10 size-72 rounded-full bg-amber/15 blur-3xl"></div>
+
+  <div class="mx-auto w-full max-w-lg">
+
+    <section class="rounded-2xl bg-white p-5 text-night shadow-xl sm:p-6">
+      <div class="flex items-start gap-3">
+        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-mint/40 text-tide">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.4c2 .7 3.5 2.6 3.5 5.6"/></svg>
+        </span>
+        <div class="min-w-0">
+          <p class="text-xs text-slate-500 sm:text-sm">{% trans "[Coach name] invites you to join" %}</p>
+          <h1 class="mt-0.5 text-xl font-extrabold leading-tight sm:text-2xl">Club Beginners</h1>
+        </div>
+      </div>
+
+      <p class="mt-4 text-sm text-slate-500">{% trans "8 students in the group" %}</p>
+
+      <div class="mt-4 rounded-xl bg-foam p-4">
+        <h2 class="text-sm font-bold">{% trans "The coach will see:" %}</h2>
+        <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+          <li class="flex gap-2"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-tide"></span>{% trans "Your Codeforces handle and rating" %}</li>
+          <li class="flex gap-2"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-tide"></span>{% trans "The number of problems you solved and your last activity" %}</li>
+          <li class="flex gap-2"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-tide"></span>{% trans "Your 3 weakest topics" %}</li>
+        </ul>
+        <p class="mt-3 text-xs leading-5 text-slate-500">{% trans "They will not see your email, and you can leave the group any time from settings." %}</p>
+      </div>
+
+      <form method="post" action="#" class="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
+        {% csrf_token %}
+        <a href="/" class="grid h-11 place-items-center rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 transition hover:bg-foam sm:w-auto">{% trans "No thanks" %}</a>
+        <button type="submit" class="h-11 flex-1 rounded-xl bg-tide px-6 text-base font-bold text-white transition hover:bg-deep focus:outline-none focus:ring-2 focus:ring-teal">{% trans "Join the group" %}</button>
+      </form>
+    </section>
+
+    <p class="mt-4 flex items-start gap-2 rounded-xl border border-amber/40 bg-amber-soft px-4 py-3 text-xs leading-5 text-amber-800 sm:text-sm">
+      <svg class="mt-0.5 size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v5M10 13.5v.5" stroke-linecap="round"/></svg>
+      {% trans "If you have not linked Codeforces yet, we will ask you to link it after you press Join." %}
+    </p>
+
+  </div>
+</main>
+{% endblock %}
