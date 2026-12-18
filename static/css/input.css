@@ -50,8 +50,7 @@
  * variants (hover:, sm:) work with them.
  */
 @utility page {
-  @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
-}
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;}
 
 @utility card {
   @apply rounded-2xl border border-slate-200 bg-white p-4 sm:p-6;
