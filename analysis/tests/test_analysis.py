@@ -38,9 +38,9 @@ class SummarizeTests(unittest.TestCase):
         self.assertEqual(summarize_attempts(subs)["1A"].wrong, 1)
 
     def test_compilation_error_is_not_a_wrong_attempt(self):
-        att = summarize_attempts([sub(1, "A", "COMPILATION_ERROR", 1)])["1A"]
-        self.assertEqual(att.wrong, 0)
-        self.assertFalse(att.solved)
+        # A CE alone says nothing about skill: no attempt at all.
+        attempts = summarize_attempts([sub(1, "A", "COMPILATION_ERROR", 1)])
+        self.assertNotIn("1A", attempts)
 
 
 class RatingTests(unittest.TestCase):
@@ -71,7 +71,7 @@ class WeaknessTests(unittest.TestCase):
         stats = tag_stats(summarize_attempts(subs), rating=1200)
         self.assertGreater(stats["dp"].score, stats["greedy"].score)
         self.assertEqual(stats["dp"].fail_rate, 1.0)
-        self.assertEqual(stats["greedy"].score, 0.0)  # 4 solved ≥ 3: no penalty
+        self.assertEqual(stats["greedy"].score, 0.0)  # 4 solved â‰¥ 3: no penalty
 
     def test_reasons_are_codes_with_numbers(self):
         subs = []

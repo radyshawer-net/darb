@@ -86,6 +86,11 @@ def summarize_attempts(submissions: list[dict]) -> dict[str, Attempt]:
         key = problem_key(problem)
         if key is None:
             continue
+        verdict = sub.get("verdict")
+        # CE, SKIPPED, TESTING... say nothing about skill: the problem is not
+        # "tried" (this also hides the handle-verification Compilation Error).
+        if verdict != "OK" and verdict not in WRONG_VERDICTS:
+            continue
         att = attempts.get(key)
         if att is None:
             att = Attempt(key=key, rating=problem.get("rating"),
@@ -93,13 +98,11 @@ def summarize_attempts(submissions: list[dict]) -> dict[str, Attempt]:
             attempts[key] = att
         if att.solved:
             continue  # anything after the first AC does not matter
-        verdict = sub.get("verdict")
         if verdict == "OK":
             att.solved = True
         elif verdict in WRONG_VERDICTS:
             att.wrong += 1
     return attempts
-
 
 def estimate_rating(user_rating: int | None, attempts: dict[str, Attempt]) -> int:
     """The user's contest rating; for unrated users, the median of solved ratings."""
