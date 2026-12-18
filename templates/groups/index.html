@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "مجموعاتي" %} · {% translate "درب" %}{% endblock %}
+
+{% block content %}
+<div class="page py-8 sm:py-12">
+
+  {% if not_coach %}
+    <section class="card mx-auto max-w-xl">
+      <h1 class="text-start text-2xl font-bold">{% translate "الصفحة دي للمدربين" %}</h1>
+      <p class="mt-3 text-start text-slate-600">{% translate "لو إنت مدرب، كلّم فريق درب عشان يفعّلولك حساب المدرب." %}</p>
+      <a href="{% url 'me' %}" class="btn-primary mt-6 w-full sm:w-auto">{% translate "لوحتي" %}</a>
+    </section>
+
+  {% else %}
+    <h1 class="text-start text-2xl font-bold">{% translate "مجموعاتي" %}</h1>
+
+    <form method="post" class="card aa-fields mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
+      {% csrf_token %}
+      <div class="flex-1">
+        <label for="group-name">{% translate "اسم المجموعة الجديدة" %}</label>
+        <input id="group-name" name="name" type="text" maxlength="100" required autocomplete="off"
+               placeholder="{% translate 'مثلاً: مستوى أول — ديسمبر' %}">
+      </div>
+      <button type="submit" class="btn-primary">{% translate "اعمل مجموعة" %}</button>
+    </form>
+
+    {% if groups %}
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {% for g in groups %}
+          <li>
+            <a href="{% url 'group_detail' g.pk %}" class="card block hover:border-teal-dark">
+              <h2 class="text-start text-lg font-bold">{{ g.name }}</h2>
+              <p class="mt-1 text-start text-sm text-slate-600">
+                {% translate "الطلبة" %}: <span class="ltr">{{ g.n_members }}</span>
+              </p>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="card mt-6 text-start text-slate-600">{% translate "لسه معندكش مجموعات. اعمل واحدة وابعت لينك الدعوة للطلبة." %}</p>
+    {% endif %}
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ group.name }} · {% translate "درب" %}{% endblock %}
+
+{% block content %}
+<div class="page py-8 sm:py-12">
+  <a href="{% url 'groups' %}" class="link text-sm">{% translate "كل مجموعاتي" %}</a>
+  <h1 class="mt-2 text-start text-2xl font-bold">{{ group.name }}</h1>
+
+  {# ---------- Invite link ---------- #}
+  <section class="card aa-fields mt-6" aria-labelledby="invite-title">
+    <h2 id="invite-title" class="text-start text-lg font-bold">{% translate "لينك الدعوة" %}</h2>
+    <p class="mt-1 text-start text-sm text-slate-600">{% translate "أي حد معاه اللينك ده يقدر ينضم، فابعته لطلبة المجموعة بس." %}</p>
+    <div class="mt-3 flex flex-col gap-3 sm:flex-row">
+      <label for="invite-url" class="sr-only">{% translate "لينك الدعوة" %}</label>
+      <input id="invite-url" type="text" readonly value="{{ invite_url }}" dir="ltr" class="flex-1">
+      <button type="button" class="btn-ghost" data-copy="invite-url" data-done="{% translate 'اتنسخ' %}">{% translate "انسخ اللينك" %}</button>
+    </div>
+  </section>
+
+  {# ---------- Members ---------- #}
+  <section class="mt-8" aria-labelledby="members-title">
+    <h2 id="members-title" class="text-start text-xl font-bold">
+      {% translate "الطلبة" %} <span class="ltr text-slate-500">({{ rows|length }})</span>
+    </h2>
+
+    {% if rows %}
+      <ul class="mt-4 grid gap-4 md:grid-cols-2">
+        {% for row in rows %}
+          <li class="card">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-start text-lg font-bold">
+                <a href="{% url 'group_student' group.pk row.member.handle %}" class="link"><span class="ltr">{{ row.member.handle }}</span></a>
+              </h3>
+              {% if row.analysis and not row.analysis.syncing %}
+                <span class="shrink-0 rounded-lg bg-paper px-2 py-1 text-sm font-bold"><span class="ltr">{{ row.analysis.rating }}</span></span>
+              {% endif %}
+            </div>
+
+            {% if not row.analysis or row.analysis.syncing %}
+              <p class="mt-2 text-start text-sm text-slate-600">{% translate "لسه بنجيب بياناته من Codeforces." %}</p>
+            {% else %}
+              <p class="mt-1 text-start text-sm text-slate-600">
+                {% translate "مسائل اتحلّت" %}: <span class="ltr">{{ row.analysis.solved_count }}</span>
+              </p>
+              {% if row.analysis.weakest %}
+                <p class="mt-3 text-start text-xs font-bold text-slate-600">{% translate "أضعف مواضيعه" %}</p>
+                <ul class="mt-1 flex flex-wrap gap-2">
+                  {% for w in row.analysis.weakest %}
+                    <li class="rounded-lg bg-amber-50 px-2 py-1 text-sm text-ink"><span class="ltr">{{ w.tag }}</span></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% endif %}
+
+            <p class="mt-3 text-start text-xs text-slate-500">
+              {% if row.last_active %}
+                {% blocktranslate with t=row.last_active|timesince %}آخر محاولة من {{ t }}{% endblocktranslate %}
+              {% else %}
+                {% translate "مفيش محاولات لسه" %}
+              {% endif %}
+            </p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="card mt-4 text-start text-slate-600">{% translate "لسه محدش انضم. ابعت لينك الدعوة للطلبة." %}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/copy-link.js' %}" defer></script>
+{% endblock %}

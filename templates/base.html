@@ -28,6 +28,9 @@
         {% block nav %}
           {% if user.is_authenticated %}
             <a href="/me/" class="rounded-lg px-2 py-2 font-bold hover:text-teal-light">{% translate "لوحتي" %}</a>
+            {% if user.role == "coach" %}
+              <a href="{% url 'groups' %}" class="rounded-lg px-2 py-2 font-bold hover:text-teal-light">{% translate "مجموعاتي" %}</a>
+            {% endif %}
             <form method="post" action="{% url 'account_logout' %}">
               {% csrf_token %}
               <button type="submit" class="rounded-lg px-2 py-2 text-slate-300 hover:text-paper">{% translate "خروج" %}</button>

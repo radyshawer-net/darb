@@ -20,11 +20,16 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
 from dashboard import views as dashboard_views
+from groups import views as group_views
 
 
 urlpatterns = [
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path("me/", dashboard_views.me, name="me"),
+    path("groups/", group_views.groups_home, name="groups"),
+    path("groups/<int:group_id>/", group_views.group_detail, name="group_detail"),
+    path("groups/<int:group_id>/students/<str:handle>/", group_views.group_student, name="group_student"),
+    path("join/<str:code>/", group_views.join, name="join"),
     path("accounts/", include("allauth.urls")),  # login, logout, GitHub OAuth, email codes
     path("i18n/", include("django.conf.urls.i18n")),  # language switch (ع | EN)
     path(settings.ADMIN_URL, admin.site.urls),

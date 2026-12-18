@@ -20,6 +20,10 @@
 {% block content %}
 <div class="page py-8 sm:py-12">
 
+  {% if coach_view %}
+    <a href="{% url 'group_detail' group.pk %}" class="link mb-4 inline-block text-sm">{% translate "رجوع للمجموعة" %}: {{ group.name }}</a>
+  {% endif %}
+
   {% if needs_handle %}
     <section class="card mx-auto max-w-xl">
       <h1 class="text-start text-2xl font-bold">{% translate "اربط حساب Codeforces" %}</h1>
