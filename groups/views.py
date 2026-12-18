@@ -8,10 +8,15 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError
+from collections import Counter
+from datetime import timedelta
+from statistics import median
+
 from django.db.models import Count, Max
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods
 from django_ratelimit.decorators import ratelimit
@@ -24,6 +29,7 @@ from .models import Group, GroupMember
 
 MAX_GROUPS_PER_COACH = 20
 MAX_NAME_LENGTH = 100
+ACTIVE_DAYS = 7
 
 
 def _is_coach(user) -> bool:
@@ -59,22 +65,71 @@ def groups_home(request):
     return render(request, "groups/index.html", {"groups": groups})
 
 
+def summarize_group(rows: list[dict], top_tags: int = 4) -> dict:
+    """Pure function (easy to test): turns per-student rows into the coach overview.
+
+    rows: [{"analysis": StudentAnalysis|None, "solved_week": int, "last_active": datetime|None}, ...]
+    """
+    total = len(rows)
+    ready = [r["analysis"] for r in rows if r["analysis"] and not r["analysis"].syncing]
+    counts = Counter(w.tag for a in ready for w in a.weakest)
+    common = [
+        {"tag": tag, "count": n, "pct": round(100 * n / total) if total else 0}
+        for tag, n in counts.most_common(top_tags)
+    ]
+    for c in common:
+        c["x_end"] = 100 - c["pct"]  # bar start when drawn from the right (RTL)
+
+    suggestion = None
+    if common:
+        lo = max(800, (int(median(a.rating for a in ready)) // 100) * 100)
+        suggestion = {"tag": common[0]["tag"], "count": common[0]["count"], "lo": lo, "hi": lo + 200}
+
+    week_ago = timezone.now() - timedelta(days=ACTIVE_DAYS)
+    return {
+        "total": total,
+        "common": common,
+        "suggestion": suggestion,
+        "solved_week": sum(r["solved_week"] for r in rows),
+        "active_week": sum(1 for r in rows if r["last_active"] and r["last_active"] >= week_ago),
+    }
+
+
 @login_required
 def group_detail(request, group_id: int):
     group = _own_group_or_404(request, group_id)
     members = list(group.memberships.order_by("handle"))
     handles = [m.handle for m in members]
+    week_ago = timezone.now() - timedelta(days=ACTIVE_DAYS)
+
     last_active = dict(
         Submission.objects.filter(handle__in=handles)
         .values_list("handle")
         .annotate(last=Max("created_at"))
     )
-    rows = [
-        {"member": m, "analysis": get_student_analysis(m.handle), "last_active": last_active.get(m.handle)}
-        for m in members
-    ]
+    solved_week = dict(
+        Submission.objects.filter(handle__in=handles, verdict="OK", created_at__gte=week_ago)
+        .values_list("handle")
+        .annotate(n=Count("problem_key", distinct=True))
+    )
+    rows = []
+    for m in members:
+        last = last_active.get(m.handle)
+        rows.append({
+            "member": m,
+            "analysis": get_student_analysis(m.handle),
+            "last_active": last,
+            "inactive": last is None or last < week_ago,
+            "solved_week": solved_week.get(m.handle, 0),
+        })
+    # Least active first: the coach sees who needs a nudge at the top.
+    oldest = timezone.now() - timedelta(days=36500)
+    rows.sort(key=lambda r: r["last_active"] or oldest)
+
     invite_url = request.build_absolute_uri(reverse("join", args=[group.invite_code]))
-    return render(request, "groups/detail.html", {"group": group, "rows": rows, "invite_url": invite_url})
+    return render(request, "groups/detail.html", {
+        "group": group, "rows": rows, "invite_url": invite_url, "summary": summarize_group(rows),
+    })
 
 
 @login_required
