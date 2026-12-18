@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My dashboard" %} · Darb{% endblock %}
+
+{% block main %}
+<section class="relative isolate overflow-hidden bg-linear-to-br from-night via-deep to-tide px-4 py-8 text-white sm:py-10">
+  <div class="pointer-events-none absolute -top-24 -end-24 -z-10 size-72 rounded-full bg-teal/25 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-28 -start-24 -z-10 size-72 rounded-full bg-amber/15 blur-3xl"></div>
+  <div class="mx-auto flex max-w-5xl flex-wrap items-start justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-extrabold leading-tight sm:text-3xl">{% trans "Welcome, Rady" %}</h1>
+      <p class="mt-1 text-sm text-white/70">{% trans "Last updated from Codeforces: 10 minutes ago" %}</p>
+    </div>
+    <button type="button" class="rounded-xl border border-white/30 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10">{% trans "Delete my data" %}</button>
+  </div>
+</section>
+
+<section class="bg-foam px-4 py-6 sm:py-8">
+  <div class="mx-auto max-w-5xl space-y-6">
+
+    <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">{% trans "Handle" %}</dt>
+        <dd class="mt-1 text-lg font-extrabold text-tide" dir="ltr">rady_shawer</dd>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">{% trans "Level" %}</dt>
+        <dd class="mt-1 text-2xl font-extrabold text-night" dir="ltr">800</dd>
+        <p class="text-xs text-slate-500">{% trans "Estimated: no contests yet" %}</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">{% trans "Problems solved" %}</dt>
+        <dd class="mt-1 text-2xl font-extrabold text-night" dir="ltr">14</dd>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">{% trans "Topics to practice" %}</dt>
+        <dd class="mt-1 text-2xl font-extrabold text-amber-800" dir="ltr">3</dd>
+      </div>
+    </dl>
+
+    <div>
+      <h2 class="text-lg font-extrabold text-night sm:text-xl">{% trans "Your 3 weakest topics" %}</h2>
+      <div class="mt-3 grid gap-3 lg:grid-cols-3">
+
+        <article class="rounded-2xl border-2 border-amber bg-white p-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-night" dir="ltr">sortings</h3>
+            <span class="rounded-full bg-amber px-2.5 py-0.5 text-xs font-bold text-night">{% trans "Top priority" %}</span>
+          </div>
+          <span class="mt-3 block h-1.5 rounded-full bg-amber"></span>
+          <p class="mt-3 text-sm leading-6 text-slate-600">{% trans "A basic topic for your level and you have not practiced it." %}</p>
+          <a href="#sortings" class="mt-3 inline-block text-sm font-semibold text-tide underline">{% trans "3 suggested problems" %} →</a>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-4">
+          <h3 class="text-base font-extrabold text-night" dir="ltr">math</h3>
+          <span class="mt-3 block h-1.5 rounded-full bg-slate-100"><span class="block h-full w-1/2 rounded-full bg-tide"></span></span>
+          <p class="mt-3 text-sm leading-6 text-slate-600">{% trans "A basic topic: you solved only one problem at your level." %}</p>
+          <a href="#math" class="mt-3 inline-block text-sm font-semibold text-tide underline">{% trans "3 suggested problems" %} →</a>
+        </article>
+
+        <article class="rounded-2xl border border-slate-200 bg-white p-4">
+          <h3 class="text-base font-extrabold text-night" dir="ltr">constructive algorithms</h3>
+          <span class="mt-3 block h-1.5 rounded-full bg-slate-100"><span class="block h-full w-1/2 rounded-full bg-tide"></span></span>
+          <p class="mt-3 text-sm leading-6 text-slate-600">{% trans "A basic topic: you solved only one problem at your level." %}</p>
+          <a href="#math" class="mt-3 inline-block text-sm font-semibold text-tide underline">{% trans "3 suggested problems" %} →</a>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold text-night">{% trans "What you worked on so far" %}</h2>
+        <p class="flex items-center gap-3 text-xs text-slate-500">
+          <span class="flex items-center gap-1"><span class="size-2.5 rounded-full bg-tide"></span>{% trans "Solved" %}</span>
+          <span class="flex items-center gap-1"><span class="size-2.5 rounded-full bg-amber"></span>{% trans "Failed" %}</span>
+        </p>
+      </div>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li class="flex items-center gap-3">
+          <span class="w-28 shrink-0 text-night sm:w-36" dir="ltr">implementation</span>
+          <span class="flex h-3 flex-1 overflow-hidden rounded-full bg-slate-100"><span class="flex w-full"><span class="basis-0 grow-[6] bg-tide"></span><span class="basis-0 grow-[1] bg-amber"></span></span></span>
+          <span class="w-8 shrink-0 text-end text-xs text-slate-500" dir="ltr">6 / 1</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-28 shrink-0 text-night sm:w-36" dir="ltr">math</span>
+          <span class="flex h-3 flex-1 overflow-hidden rounded-full bg-slate-100"><span class="flex w-[57%]"><span class="basis-0 grow-[4] bg-tide"></span></span></span>
+          <span class="w-8 shrink-0 text-end text-xs text-slate-500" dir="ltr">4 / 0</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-28 shrink-0 text-night sm:w-36" dir="ltr">brute force</span>
+          <span class="flex h-3 flex-1 overflow-hidden rounded-full bg-slate-100"><span class="flex w-[43%]"><span class="basis-0 grow-[3] bg-tide"></span></span></span>
+          <span class="w-8 shrink-0 text-end text-xs text-slate-500" dir="ltr">3 / 0</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-28 shrink-0 text-night sm:w-36" dir="ltr">greedy</span>
+          <span class="flex h-3 flex-1 overflow-hidden rounded-full bg-slate-100"><span class="flex w-[43%]"><span class="basis-0 grow-[2] bg-tide"></span><span class="basis-0 grow-[1] bg-amber"></span></span></span>
+          <span class="w-8 shrink-0 text-end text-xs text-slate-500" dir="ltr">2 / 1</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-28 shrink-0 text-night sm:w-36" dir="ltr">strings</span>
+          <span class="flex h-3 flex-1 overflow-hidden rounded-full bg-slate-100"><span class="flex w-[29%]"><span class="basis-0 grow-[2] bg-tide"></span></span></span>
+          <span class="w-8 shrink-0 text-end text-xs text-slate-500" dir="ltr">2 / 0</span>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-lg font-extrabold text-night sm:text-xl">{% trans "Problems suggested for you" %}</h2>
+      <p class="mt-1 text-xs text-slate-500 sm:text-sm">{% trans "From your level up to +200, not solved before, and the most solved first." %}</p>
+
+      <div id="sortings" class="mt-3 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <p class="bg-amber-soft px-4 py-2.5 text-sm font-bold text-night"><span class="font-normal text-slate-600">{% trans "Because of" %}</span> <span dir="ltr">sortings</span></p>
+        <ul class="divide-y divide-slate-100 text-sm">
+          <li class="flex flex-wrap items-center gap-3 px-4 py-3">
+            <span class="w-14 text-xs text-slate-500" dir="ltr">339A</span>
+            <span class="min-w-0 flex-1 font-bold text-night" dir="ltr">Helpful Maths</span>
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs" dir="ltr">800</span>
+            <button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600">{% trans "Hint" %}</button>
+            <a href="#" class="rounded-lg bg-tide px-3 py-1.5 text-xs font-bold text-white transition hover:bg-deep">{% trans "Open problem" %}</a>
+          </li>
+          <li class="flex flex-wrap items-center gap-3 px-4 py-3">
+            <span class="w-14 text-xs text-slate-500" dir="ltr">160A</span>
+            <span class="min-w-0 flex-1 font-bold text-night" dir="ltr">Twins</span>
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs" dir="ltr">900</span>
+            <button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600">{% trans "Hint" %}</button>
+            <a href="#" class="rounded-lg bg-tide px-3 py-1.5 text-xs font-bold text-white transition hover:bg-deep">{% trans "Open problem" %}</a>
+          </li>
+          <li class="flex flex-wrap items-center gap-3 px-4 py-3">
+            <span class="w-14 text-xs text-slate-500" dir="ltr">405A</span>
+            <span class="min-w-0 flex-1 font-bold text-night" dir="ltr">Gravity Flip</span>
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs" dir="ltr">900</span>
+            <button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600">{% trans "Hint" %}</button>
+            <a href="#" class="rounded-lg bg-tide px-3 py-1.5 text-xs font-bold text-white transition hover:bg-deep">{% trans "Open problem" %}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div id="math" class="mt-3 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <p class="bg-mint/20 px-4 py-2.5 text-sm font-bold text-night"><span class="font-normal text-slate-600">{% trans "Because of" %}</span> <span dir="ltr">math</span></p>
+        <ul class="divide-y divide-slate-100 text-sm">
+          <li class="flex flex-wrap items-center gap-3 px-4 py-3">
+            <span class="w-14 text-xs text-slate-500" dir="ltr">4A</span>
+            <span class="min-w-0 flex-1 font-bold text-night" dir="ltr">Watermelon</span>
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs" dir="ltr">800</span>
+            <button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600">{% trans "Hint" %}</button>
+            <a href="#" class="rounded-lg bg-tide px-3 py-1.5 text-xs font-bold text-white transition hover:bg-deep">{% trans "Open problem" %}</a>
+          </li>
+          <li class="flex flex-wrap items-center gap-3 px-4 py-3">
+            <span class="w-14 text-xs text-slate-500" dir="ltr">1A</span>
+            <span class="min-w-0 flex-1 font-bold text-night" dir="ltr">Theatre Square</span>
+            <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs" dir="ltr">1000</span>
+            <button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600">{% trans "Hint" %}</button>
+            <a href="#" class="rounded-lg bg-tide px-3 py-1.5 text-xs font-bold text-white transition hover:bg-deep">{% trans "Open problem" %}</a>
+          </li>
+        </ul>
+      </div>
+
+      <p class="mt-3 text-xs text-slate-500">{% trans "+ constructive algorithms problems in the same format" %}</p>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

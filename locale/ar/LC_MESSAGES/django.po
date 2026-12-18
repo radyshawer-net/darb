@@ -200,3 +200,63 @@ msgstr "النهارده"
 
 msgid "+ 4 more students · names and numbers here are an example for the design"
 msgstr "+ 4 طلبة كمان · الأسماء والأرقام هنا مثال للتصميم"
+
+msgid "Welcome, Rady"
+msgstr "أهلًا يا راضي"
+
+msgid "Last updated from Codeforces: 10 minutes ago"
+msgstr "آخر تحديث لبياناتك من Codeforces: من 10 دقايق"
+
+msgid "Delete my data"
+msgstr "امسح بياناتي"
+
+msgid "Estimated: no contests yet"
+msgstr "تقديري: لسه مدخلتش مسابقات"
+
+msgid "Problems solved"
+msgstr "مسائل اتحلّت"
+
+msgid "Topics to practice"
+msgstr "مواضيع محتاجة تدريب"
+
+msgid "Your 3 weakest topics"
+msgstr "أضعف 3 مواضيع عندك"
+
+msgid "Top priority"
+msgstr "الأولوية الأولى"
+
+msgid "A basic topic for your level and you have not practiced it."
+msgstr "موضوع أساسي لمستواك ولسه متدربتش عليه."
+
+msgid "A basic topic: you solved only one problem at your level."
+msgstr "موضوع أساسي: حليت مسألة واحدة بس في مستواك."
+
+msgid "3 suggested problems"
+msgstr "3 مسائل مقترحة"
+
+msgid "What you worked on so far"
+msgstr "اشتغلت على إيه لحد دلوقتي"
+
+msgid "Solved"
+msgstr "اتحلّت"
+
+msgid "Failed"
+msgstr "فشلت"
+
+msgid "Problems suggested for you"
+msgstr "مسائل مقترحة ليك"
+
+msgid "From your level up to +200, not solved before, and the most solved first."
+msgstr "من مستواك لحد 200+، مش محلولة قبل كده، والأكتر حلًّا الأول."
+
+msgid "Because of"
+msgstr "علشان"
+
+msgid "Hint"
+msgstr "تلميح"
+
+msgid "Open problem"
+msgstr "افتح المسألة"
+
+msgid "+ constructive algorithms problems in the same format"
+msgstr "+ مسائل constructive algorithms بنفس الشكل"
