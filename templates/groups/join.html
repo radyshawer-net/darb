@@ -20,12 +20,25 @@
     {% elif already %}
       <p class="mt-3 text-start text-slate-600">{% translate "إنت عضو في المجموعة دي بالفعل." %}</p>
       <a href="{% url 'me' %}" class="btn-primary mt-6 w-full sm:w-auto">{% translate "لوحتي" %}</a>
+      <a href="{% url 'group_leave' group.pk %}" class="mt-4 block text-start text-sm text-red-700 underline">{% translate "اخرج من المجموعة" %}</a>
+
+    {% elif pending %}
+      <p class="mt-3 text-start text-slate-600">{% translate "طلبك مستني موافقة مدرب المجموعة." %}</p>
+      <a href="{% url 'me' %}" class="btn-primary mt-6 w-full sm:w-auto">{% translate "لوحتي" %}</a>
+      <a href="{% url 'group_leave' group.pk %}" class="mt-4 block text-start text-sm text-red-700 underline">{% translate "الغي الطلب" %}</a>
+
+    {% elif closed %}
+      <p class="mt-3 text-start text-slate-600">{% translate "المجموعة مش بتقبل طلبة جداد دلوقتي. كلّم المدرب." %}</p>
+
+    {% elif full %}
+      <p class="mt-3 text-start text-slate-600">{% translate "المجموعة كاملة. كلّم المدرب." %}</p>
 
     {% else %}
       <p class="mt-3 text-start text-slate-600">{% translate "لما تنضم، مدرب المجموعة هيشوف الـ handle بتاعك، ومستواك، وعدد المسائل اللي حلّيتها، وأضعف مواضيعك، وآخر محاولة ليك." %}</p>
+      {% if group.require_approval %}<p class="mt-2 text-start text-sm text-slate-500">{% translate "المدرب لازم يوافق على طلبك الأول." %}</p>{% endif %}
       <form method="post" class="mt-6">
         {% csrf_token %}
-        <button type="submit" class="btn-primary w-full sm:w-auto">{% translate "انضم للمجموعة" %}</button>
+        <button type="submit" class="btn-primary w-full sm:w-auto">{% if group.require_approval %}{% translate "ابعت طلب انضمام" %}{% else %}{% translate "انضم للمجموعة" %}{% endif %}</button>
       </form>
     {% endif %}
   </section>
