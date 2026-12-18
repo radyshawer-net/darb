@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% translate "أهلاً من درب!" %}
+
+{% block content %}{% endblock content %}
+
+{% translate "شكراً إنك بتستخدم درب." %}
+{% translate "درب · فريق LOGICORE" %}
+{% endautoescape %}
