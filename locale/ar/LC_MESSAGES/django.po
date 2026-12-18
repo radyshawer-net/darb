@@ -464,3 +464,6 @@ msgstr "امسح حسابي"
 
 msgid "Your account and all your data will be permanently deleted from Darb, and you will leave all groups. This does not delete anything from Codeforces."
 msgstr "هيتمسح حسابك وكل بياناتك من درب نهائيًا، وهتخرج من كل المجموعات. ده مش بيمسح حاجة من Codeforces."
+
+msgid "Settings"
+msgstr "الإعدادات"

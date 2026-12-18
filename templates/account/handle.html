@@ -63,7 +63,7 @@
 
       <div class="mt-4 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
         <a href="#" class="text-center text-sm font-semibold text-tide underline sm:text-start">{% trans "Change handle" %}</a>
-        <button type="button" class="h-11 rounded-xl bg-tide px-8 text-base font-bold text-white transition hover:bg-deep focus:outline-none focus:ring-2 focus:ring-teal">{% trans "Verify" %}</button>
+        <form method="post" action="/handle/verify/" class="contents">{% csrf_token %}<button type="submit" class="h-11 rounded-xl bg-tide px-8 text-base font-bold text-white transition hover:bg-deep focus:outline-none focus:ring-2 focus:ring-teal">{% trans "Verify" %}</button></form>
       </div>
     </section>
 

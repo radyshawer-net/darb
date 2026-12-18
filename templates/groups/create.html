@@ -9,12 +9,12 @@
   <div class="pointer-events-none absolute -bottom-28 -start-24 -z-10 size-72 rounded-full bg-amber/15 blur-3xl"></div>
 
   <div class="mx-auto w-full max-w-4xl">
-    <a href="#" class="text-sm font-semibold text-mint underline">← {% trans "Back to my groups" %}</a>
+    <a href="/groups/" class="text-sm font-semibold text-mint underline">← {% trans "Back to my groups" %}</a>
     <h1 class="mt-3 text-2xl font-extrabold text-white sm:text-3xl">{% trans "New group" %}</h1>
 
     <div class="mt-6 grid gap-4 md:grid-cols-2">
 
-      <form method="post" action="#" class="rounded-2xl bg-white p-5 text-night shadow-xl sm:p-6">
+      <form method="post" action="" class="rounded-2xl bg-white p-5 text-night shadow-xl sm:p-6">
         {% csrf_token %}
 
         <label for="name" class="block text-sm font-bold">{% trans "Group name" %}</label>
