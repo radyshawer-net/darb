@@ -1,0 +1,12 @@
+{% load i18n %}{# Language switch: one button that flips Arabic <-> English. #}
+        <form method="post" action="{% url 'set_language' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          {% if LANGUAGE_BIDI %}
+            <input type="hidden" name="language" value="en">
+            <button type="submit" lang="en" aria-label="Switch to English" class="min-h-11 min-w-11 rounded-lg border border-slate-600 px-3 font-bold hover:border-teal-light hover:text-teal-light">EN</button>
+          {% else %}
+            <input type="hidden" name="language" value="ar">
+            <button type="submit" lang="ar" aria-label="التحويل للعربي" class="min-h-11 min-w-11 rounded-lg border border-slate-600 px-3 font-bold hover:border-teal-light hover:text-teal-light">ع</button>
+          {% endif %}
+        </form>
