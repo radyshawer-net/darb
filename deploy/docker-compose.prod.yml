@@ -1,3 +1,6 @@
+# Production on the VPS:
+#   docker compose -f deploy/docker-compose.prod.yml up -d --build
+# Only nginx publishes ports. Never run `down -v` here: it deletes the database.
 services:
   db:
     image: postgres:16-alpine
@@ -19,16 +22,22 @@ services:
       dockerfile: deploy/Dockerfile
     container_name: darb_web_prod
     restart: unless-stopped
+    # Every start: apply migrations, make sure the cache table exists (the cache
+    # lives in the database), copy static files for nginx, then serve.
     command: >
       sh -c "python manage.py migrate --noinput &&
-            python manage.py collectstatic --noinput &&
-            gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2"
+             python manage.py createcachetable &&
+             python manage.py collectstatic --noinput &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 60 --access-logfile -"
     volumes:
       - static_volume:/app/staticfiles
     expose:
       - "8000"
     env_file:
       - ../.env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
     depends_on:
       db:
         condition: service_healthy
@@ -47,6 +56,9 @@ services:
       done"
     env_file:
       - ../.env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
     depends_on:
       db:
         condition: service_healthy
