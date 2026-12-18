@@ -432,3 +432,6 @@ msgstr "We have not found the Compilation Error yet. Make sure you submitted it 
 
 msgid "تمام! الـ handle بقى مربوط بحسابك. بنجهز تحليلك دلوقتي."
 msgstr "Done! The handle is now linked to your account. We are preparing your analysis."
+
+msgid "إغلاق"
+msgstr "Close"
