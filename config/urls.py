@@ -21,11 +21,14 @@ from django.urls import include, path
 from django.views.generic import TemplateView
 from dashboard import views as dashboard_views
 from groups import views as group_views
+from accounts import views as account_views
 
 
 urlpatterns = [
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path("me/", dashboard_views.me, name="me"),
+    path("handle/start/", account_views.handle_start, name="handle_start"),
+    path("handle/verify/", account_views.handle_verify, name="handle_verify"),
     path("groups/", group_views.groups_home, name="groups"),
     path("groups/<int:group_id>/", group_views.group_detail, name="group_detail"),
     path("groups/<int:group_id>/students/<str:handle>/", group_views.group_student, name="group_student"),
