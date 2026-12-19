@@ -123,6 +123,7 @@ def group_approve_member(request, group_id: int, handle: str):
         messages.error(request, _("المجموعة كاملة. زوّد أقصى عدد طلبة من الإعدادات الأول."))
     else:
         member.status = GroupMember.Status.APPROVED
+        member.status = GroupMember.Status.APPROVED
         member.save(update_fields=["status"])
         messages.success(request, _("%(handle)s انضم للمجموعة.") % {"handle": member.handle})
     return redirect("group_detail", group_id=group.pk)

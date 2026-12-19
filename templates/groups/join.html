@@ -20,12 +20,12 @@
     {% elif already %}
       <p class="mt-3 text-start text-slate-600">{% translate "إنت عضو في المجموعة دي بالفعل." %}</p>
       <a href="{% url 'me' %}" class="btn-primary mt-6 w-full sm:w-auto">{% translate "لوحتي" %}</a>
-      <a href="{% url 'group_leave' group.pk %}" class="mt-4 block text-start text-sm text-red-700 underline">{% translate "اخرج من المجموعة" %}</a>
+      <p class="mt-4 text-start text-sm text-slate-500">{% translate "تقدر تخرج من المجموعة من لوحتك." %}</p>
 
     {% elif pending %}
       <p class="mt-3 text-start text-slate-600">{% translate "طلبك مستني موافقة مدرب المجموعة." %}</p>
       <a href="{% url 'me' %}" class="btn-primary mt-6 w-full sm:w-auto">{% translate "لوحتي" %}</a>
-      <a href="{% url 'group_leave' group.pk %}" class="mt-4 block text-start text-sm text-red-700 underline">{% translate "الغي الطلب" %}</a>
+      <p class="mt-4 text-start text-sm text-slate-500">{% translate "تقدر تلغي الطلب من لوحتك." %}</p>
 
     {% elif closed %}
       <p class="mt-3 text-start text-slate-600">{% translate "المجموعة مش بتقبل طلبة جداد دلوقتي. كلّم المدرب." %}</p>

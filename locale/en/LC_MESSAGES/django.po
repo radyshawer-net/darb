@@ -645,3 +645,36 @@ msgstr "Close"
 
 msgid "الانضمام"
 msgstr "Joining"
+
+msgid "طلبك مستني موافقة المدرب"
+msgstr "Waiting for the coach to approve"
+
+msgid "تخرج من المجموعة؟"
+msgstr "Leave this group?"
+
+msgid "تلغي طلب الانضمام؟"
+msgstr "Cancel your join request?"
+
+msgid "تقدر تبعت طلب تاني بلينك الدعوة."
+msgstr "You can send a new request with the invite link."
+
+msgid "تشيل الطالب ده من المجموعة؟"
+msgstr "Remove this student from the group?"
+
+msgid "ترفض طلب الانضمام؟"
+msgstr "Reject this join request?"
+
+msgid "الطالب مش هيدخل المجموعة، ويقدر يبعت طلب تاني بلينك الدعوة."
+msgstr "The student will not join the group, and can send a new request with the invite link."
+
+msgid "تقدر تخرج من المجموعة من لوحتك."
+msgstr "You can leave the group from your dashboard."
+
+msgid "تقدر تلغي الطلب من لوحتك."
+msgstr "You can cancel the request from your dashboard."
+
+msgid "مستني الموافقة"
+msgstr "awaiting approval"
+
+msgid "اخرج"
+msgstr "Leave"
