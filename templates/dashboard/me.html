@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% comment %}
   Student dashboard (/me/).
   Context from dashboard.views.me:
@@ -13,7 +13,7 @@
 {% block head %}
   {% if not needs_handle %}{% if not analysis or analysis.syncing %}
     {# First sync still running: reload every 20 s until the analysis is ready. No JavaScript needed. #}
-    <meta http-equiv="refresh" content="20">
+    <noscript><meta http-equiv="refresh" content="20"></noscript>
   {% endif %}{% endif %}
 {% endblock %}
 
@@ -32,9 +32,50 @@
     </section>
 
   {% elif not analysis or analysis.syncing %}
-    <section class="card mx-auto max-w-xl" role="status">
-      <h1 class="text-start text-2xl font-bold">{% if coach_view %}{% translate "بنجهز تحليل الطالب" %}{% else %}{% translate "بنجهز تحليلك" %}{% endif %}</h1>
-      <p class="mt-3 text-start text-slate-600">{% if coach_view %}{% translate "بنجيب محاولات الطالب من Codeforces. ده بياخد دقيقة أو اتنين، والصفحة هتتحدث لوحدها." %}{% else %}{% translate "بنجيب محاولاتك من Codeforces. ده بياخد دقيقة أو اتنين، والصفحة هتتحدث لوحدها." %}{% endif %}</p>
+    {# First sync, live: static/js/first-sync.js asks /me/status/ every 2.5 s (queued -> fetching -> ready). #}
+    {# Without JavaScript the page still reloads every 20 s (the <noscript> refresh in the head block). #}
+    {# Classes added by first-sync.js (listed here so Tailwind builds them): scale-50 opacity-0 #}
+    <section id="sync" class="mx-auto max-w-2xl" role="status" aria-live="polite"
+             data-state="{% if analysis %}fetching{% else %}queued{% endif %}"{% if not coach_view %} data-status-url="{% url 'me_status' %}"{% endif %}>
+      <img src="{% static 'img/favicon.svg' %}" alt="" width="80" height="80" class="mx-auto size-20">
+      <h1 class="mt-6 text-center text-2xl font-bold sm:text-3xl">
+        {% if coach_view %}{% translate "بنحلّل حساب الطالب" %}{% else %}{% translate "بنحلّل حسابك" %}{% endif %}
+        {% if analysis %}<span dir="ltr" class="text-teal-dark">{{ analysis.handle }}</span>{% elif not coach_view %}<span dir="ltr" class="text-teal-dark">{{ request.user.cf_handle }}</span>{% endif %}
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-center leading-8 text-slate-600">{% translate "أول مرة بتاخد دقيقة أو اتنين، لأن Codeforces بيسمح بطلب واحد كل ثانيتين. الصفحة هتتحدّث لوحدها أول ما نخلص." %}</p>
+
+      <div data-progress class="mt-8 h-2 overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-label="{% translate 'تقدّم التحليل' %}"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="{% if analysis %}66{% else %}33{% endif %}">
+        <div data-bar class="h-full rounded-full bg-teal-dark transition-[width] duration-700 ease-out {% if analysis %}w-2/3{% else %}w-1/3{% endif %}"></div>
+      </div>
+
+      <ol class="mt-6 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white" aria-label="{% translate 'خطوات التحليل' %}">
+        <li data-step="1" class="flex items-center gap-4 px-4 py-4 sm:px-6">
+          <span class="grid size-10 shrink-0 place-items-center" aria-hidden="true"><span data-icon="done" class="grid size-10 place-items-center rounded-full bg-emerald-50 text-teal-dark transition duration-300"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span></span>
+          <span class="flex-1 text-start">{% translate "اتأكدنا من حساب Codeforces" %}</span>
+          <span class="shrink-0 text-sm font-bold text-teal-dark">{% translate "خلص" %}</span>
+        </li>
+        <li data-step="2" class="flex items-center gap-4 px-4 py-4 sm:px-6">
+          <span class="grid size-10 shrink-0 place-items-center" aria-hidden="true"><span data-icon="busy" class="block size-10 animate-spin rounded-full border-4 border-amber-100 border-t-amber-500"></span><span data-icon="done" hidden class="grid size-10 place-items-center rounded-full bg-emerald-50 text-teal-dark transition duration-300"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span></span>
+          <span class="flex-1 text-start font-bold">{% translate "بنجيب كل المحاولات" %} <span dir="ltr">(submissions)</span></span>
+          <span class="shrink-0 text-sm font-bold">
+            <span data-label="queued" class="text-amber-800"{% if analysis %} hidden{% endif %}>{% translate "في الدور" %}</span>
+            <span data-label="fetching" class="text-amber-800"{% if not analysis %} hidden{% endif %}>{% translate "جاري…" %}</span>
+            <span data-label="done" class="text-teal-dark" hidden>{% translate "خلص" %}</span>
+          </span>
+        </li>
+        <li data-step="3" class="flex items-center gap-4 px-4 py-4 sm:px-6">
+          <span class="grid size-10 shrink-0 place-items-center" aria-hidden="true"><span data-icon="wait" class="block size-10 rounded-full border-2 border-slate-200 bg-slate-50"></span><span data-icon="busy" hidden class="block size-10 animate-spin rounded-full border-4 border-amber-100 border-t-amber-500"></span><span data-icon="done" hidden class="grid size-10 place-items-center rounded-full bg-emerald-50 text-teal-dark transition duration-300"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span></span>
+          <span class="flex-1 text-start text-slate-600">{% translate "بنحلّل نقط الضعف ونختار المسائل" %}</span>
+          <span class="shrink-0 text-sm">
+            <span data-label="wait" class="text-slate-500">{% translate "مستني" %}</span>
+            <span data-label="fetching" class="font-bold text-amber-800" hidden>{% translate "جاري…" %}</span>
+            <span data-label="done" class="font-bold text-teal-dark" hidden>{% translate "خلص" %}</span>
+          </span>
+        </li>
+      </ol>
+
+      <p class="mt-6 text-center text-sm text-slate-500">{% translate "ممكن تقفل الصفحة وترجع بعدين، التحليل هيكمّل لوحده." %}</p>
     </section>
 
   {% else %}
@@ -183,4 +224,5 @@
 {% load static %}
 {% block scripts %}{{ block.super }}
   <script src="{% static 'js/dialogs.js' %}" defer></script>
+  <script src="{% static 'js/first-sync.js' %}" defer></script>
 {% endblock %}

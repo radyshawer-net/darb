@@ -469,6 +469,44 @@ msgstr "Open menu"
 msgid "اقفل القائمة"
 msgstr "Close menu"
 
+msgid "بنحلّل حسابك"
+msgstr "Analysing your account"
+
+msgid "بنحلّل حساب الطالب"
+msgstr "Analysing the student's account"
+
+msgid "أول مرة بتاخد دقيقة أو اتنين، لأن Codeforces بيسمح بطلب واحد كل ثانيتين. الصفحة هتتحدّث لوحدها أول ما نخلص."
+msgstr "The first time takes a minute or two, because Codeforces allows one request every two seconds. This page refreshes by itself when we are done."
+
+msgid "تقدّم التحليل"
+msgstr "Analysis progress"
+
+msgid "خطوات التحليل"
+msgstr "Analysis steps"
+
+msgid "اتأكدنا من حساب Codeforces"
+msgstr "Codeforces account verified"
+
+msgid "خلص"
+msgstr "Done"
+
+msgid "بنجيب كل المحاولات"
+msgstr "Fetching all attempts"
+
+msgid "جاري…"
+msgstr "In progress…"
+
+msgid "في الدور"
+msgstr "In queue"
+
+msgid "بنحلّل نقط الضعف ونختار المسائل"
+msgstr "Finding weak topics and picking problems"
+
+msgid "مستني"
+msgstr "Waiting"
+
+msgid "ممكن تقفل الصفحة وترجع بعدين، التحليل هيكمّل لوحده."
+msgstr "You can close this page and come back later; the analysis keeps running."
 msgid "اسم المجموعة اتعدّل."
 msgstr "Group name updated."
 

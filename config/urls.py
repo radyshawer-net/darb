@@ -28,6 +28,7 @@ from accounts import views as account_views
 urlpatterns = [
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path("me/", dashboard_views.me, name="me"),
+    path("me/status/", dashboard_views.me_status, name="me_status"),
     path("handle/start/", account_views.handle_start, name="handle_start"),
     path("handle/verify/", account_views.handle_verify, name="handle_verify"),
     path("groups/", group_views.groups_home, name="groups"),
