@@ -12,7 +12,7 @@ from collections import Counter
 from datetime import timedelta
 from statistics import median
 
-from django.db.models import Count, Max
+from django.db.models import Count, Max, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -29,6 +29,7 @@ from .models import Group, GroupMember
 
 MAX_GROUPS_PER_COACH = 20
 MAX_NAME_LENGTH = 100
+MAX_MEMBERS_LIMIT = 500
 ACTIVE_DAYS = 7
 
 
@@ -61,7 +62,10 @@ def groups_home(request):
             return redirect("group_detail", group_id=group.pk)
         return redirect("groups")
 
-    groups = mine.annotate(n_members=Count("memberships")).order_by("-created_at")
+    approved = Q(memberships__status=GroupMember.Status.APPROVED)
+    pending = Q(memberships__status=GroupMember.Status.PENDING)
+    groups = mine.annotate(n_members=Count("memberships", filter=approved),
+                           n_pending=Count("memberships", filter=pending)).order_by("-created_at")
     return render(request, "groups/index.html", {"groups": groups})
 
 
@@ -98,7 +102,8 @@ def summarize_group(rows: list[dict], top_tags: int = 4) -> dict:
 @login_required
 def group_detail(request, group_id: int):
     group = _own_group_or_404(request, group_id)
-    members = list(group.memberships.order_by("handle"))
+    # Pending requests are never part of the group data (table, overview, student pages).
+    members = list(group.memberships.filter(status=GroupMember.Status.APPROVED).order_by("handle"))
     handles = [m.handle for m in members]
     week_ago = timezone.now() - timedelta(days=ACTIVE_DAYS)
 
@@ -129,13 +134,16 @@ def group_detail(request, group_id: int):
     invite_url = request.build_absolute_uri(reverse("join", args=[group.invite_code]))
     return render(request, "groups/detail.html", {
         "group": group, "rows": rows, "invite_url": invite_url, "summary": summarize_group(rows),
+        "max_length": MAX_NAME_LENGTH, "max_limit": MAX_MEMBERS_LIMIT,
+        "pending": list(group.memberships.filter(status=GroupMember.Status.PENDING).order_by("joined_at")),
     })
 
 
 @login_required
 def group_student(request, group_id: int, handle: str):
     group = _own_group_or_404(request, group_id)
-    member = get_object_or_404(GroupMember, group=group, handle__iexact=handle)
+    member = get_object_or_404(GroupMember, group=group, handle__iexact=handle,
+                               status=GroupMember.Status.APPROVED)
     return render(request, "dashboard/me.html", {
         "needs_handle": False,
         "analysis": get_student_analysis(member.handle),
@@ -143,6 +151,11 @@ def group_student(request, group_id: int, handle: str):
         "group": group,
     })
 
+
+def group_is_full(group) -> bool:
+    if group.max_members is None:
+        return False
+    return group.memberships.filter(status=GroupMember.Status.APPROVED).count() >= group.max_members
 
 @login_required
 @ratelimit(key="user", rate="20/h", method="POST", block=True)
@@ -160,13 +173,26 @@ def join(request, code: str):
     if not (user.cf_verified and user.cf_handle):
         return render(request, "groups/join.html", {"group": group, "needs_handle": True})
 
-    already = GroupMember.objects.filter(group=group, user=user).exists()
-    if request.method == "POST" and not already:
+    member = GroupMember.objects.filter(group=group, user=user).first()
+    if member is not None:
+        state = "pending" if member.status == GroupMember.Status.PENDING else "already"
+        return render(request, "groups/join.html", {"group": group, state: True})
+
+    if not group.accepting_members:
+        return render(request, "groups/join.html", {"group": group, "closed": True})
+    if group_is_full(group):
+        return render(request, "groups/join.html", {"group": group, "full": True})
+
+    if request.method == "POST":
+        status = GroupMember.Status.PENDING if group.require_approval else GroupMember.Status.APPROVED
         try:
-            GroupMember.objects.create(group=group, user=user, handle=user.cf_handle)
+            GroupMember.objects.create(group=group, user=user, handle=user.cf_handle, status=status)
         except IntegrityError:  # double click: the unique constraint already has the row
             pass
-        messages.success(request, _("انضميت لمجموعة %(name)s.") % {"name": group.name})
+        if status == GroupMember.Status.PENDING:
+            messages.info(request, _("طلبك اتبعت. هتنضم لما مدرب المجموعة يوافق."))
+        else:
+            messages.success(request, _("انضميت لمجموعة %(name)s.") % {"name": group.name})
         return redirect("me")
 
-    return render(request, "groups/join.html", {"group": group, "already": already})
+    return render(request, "groups/join.html", {"group": group})

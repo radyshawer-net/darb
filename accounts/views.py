@@ -114,6 +114,11 @@ def handle_verify(request):
             attempt.save(update_fields=["status"])
             user.cf_handle, user.cf_verified = attempt.handle, True
             user.save(update_fields=["cf_handle", "cf_verified"])
+            # One Codeforces handle = one Darb account. Drop group rows that no longer match:
+            # another account's old row with this handle, and this account's rows with an older handle.
+            from groups.models import GroupMember  # local import: accounts must not depend on groups at load time
+            GroupMember.objects.filter(handle__iexact=attempt.handle).exclude(user=user).delete()
+            GroupMember.objects.filter(user=user).exclude(handle__iexact=attempt.handle).delete()
     except IntegrityError:  # someone else verified the same handle a moment ago
         messages.error(request, _("الـ handle ده مربوط بحساب تاني على درب. لو ده حسابك، كلّم فريق درب."))
         return redirect("handle_start")

@@ -72,10 +72,19 @@
   {% else %}
     {# ---------- Summary ---------- #}
     <section class="card" aria-labelledby="summary-title">
-      <h1 id="summary-title" class="text-start text-2xl font-bold">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <h1 id="summary-title" class="text-start text-2xl font-bold">
         <a href="https://codeforces.com/profile/{{ analysis.handle|urlencode }}" target="_blank" rel="noopener noreferrer" class="link ltr">{{ analysis.handle }}</a>
         <span class="sr-only">{% if coach_view %}{% translate "ملفه على Codeforces" %}{% else %}{% translate "ملفك على Codeforces" %}{% endif %} {% translate "(بيفتح في تاب جديد)" %}</span>
       </h1>
+        {% if memberships and not coach_view %}
+          <a href="#groups-dialog" data-dialog="groups-dialog" class="btn-ghost inline-flex shrink-0 items-center gap-2">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            {% translate "مجموعاتي" %}
+            <span dir="ltr" class="rounded-full bg-slate-100 px-2 text-sm">{{ memberships|length }}</span>
+          </a>
+        {% endif %}
+      </div>
       <dl class="mt-4 grid grid-cols-2 gap-4">
         <div class="rounded-xl bg-paper p-4">
           <dt class="text-start text-sm text-slate-600">
@@ -140,5 +149,70 @@
     </div>
   {% endif %}
 
+
+  {% if memberships and not coach_view %}
+
+    <dialog id="groups-dialog" aria-labelledby="groups-title" class="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto rounded-2xl bg-white p-0 text-ink shadow-xl backdrop:bg-ink/60">
+    <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3 sm:px-6">
+      <h2 id="groups-title" class="text-start text-lg font-bold">{% translate "مجموعاتي" %}</h2>
+      <button type="button" data-close aria-label="{% translate 'اقفل' %}" class="grid min-h-11 min-w-11 place-items-center rounded-lg text-2xl leading-none text-slate-500 hover:text-ink">&times;</button>
+    </div>
+    <ul class="divide-y divide-slate-100 px-5 sm:px-6">
+      {% for m in memberships %}
+        <li class="flex flex-wrap items-center justify-between gap-3 py-4">
+          <span class="text-start">
+            <span class="block font-bold" dir="auto">{{ m.group.name }}</span>
+            {% if m.status == "pending" %}<span class="mt-0.5 block text-sm text-amber-800">{% translate "طلبك مستني موافقة المدرب" %}</span>{% endif %}
+          </span>
+          <a href="{% url 'group_leave' m.group.pk %}" data-action="{% url 'group_leave' m.group.pk %}" data-name="{{ m.group.name }}"
+             data-dialog="{% if m.status == 'pending' %}cancel-dialog{% else %}leave-dialog{% endif %}"
+             class="inline-flex min-h-11 items-center rounded-xl border border-red-200 px-4 text-sm font-bold text-red-700 hover:bg-red-50">{% if m.status == "pending" %}{% translate "الغي الطلب" %}{% else %}{% translate "اخرج من المجموعة" %}{% endif %}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </dialog>
+
+  <dialog id="leave-dialog" aria-labelledby="leave-dialog-title" class="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto rounded-2xl bg-white p-0 text-ink shadow-xl backdrop:bg-ink/60">
+    <div class="p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="leave-dialog-title" class="text-start text-xl font-bold">{% translate "تخرج من المجموعة؟" %}</h2>
+          <p data-fill="name" dir="auto" class="mt-1 text-start font-bold text-teal-dark"></p>
+        </div>
+        <button type="button" data-close aria-label="{% translate 'اقفل' %}" class="grid min-h-11 min-w-11 place-items-center rounded-lg text-2xl leading-none text-slate-500 hover:text-ink">&times;</button>
+      </div>
+      <p class="mt-3 text-start leading-7 text-slate-600">{% translate "المدرب مش هيشوف مستواك ولا محاولاتك تاني. تقدر ترجع تاني بلينك الدعوة." %}</p>
+      <form method="post" class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        {% csrf_token %}
+        <button type="button" data-close class="btn-ghost">{% translate "رجوع" %}</button>
+        <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-red-700 px-5 font-bold text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-300">{% translate "اخرج من المجموعة" %}</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="cancel-dialog" aria-labelledby="cancel-dialog-title" class="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto rounded-2xl bg-white p-0 text-ink shadow-xl backdrop:bg-ink/60">
+    <div class="p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="cancel-dialog-title" class="text-start text-xl font-bold">{% translate "تلغي طلب الانضمام؟" %}</h2>
+          <p data-fill="name" dir="auto" class="mt-1 text-start font-bold text-teal-dark"></p>
+        </div>
+        <button type="button" data-close aria-label="{% translate 'اقفل' %}" class="grid min-h-11 min-w-11 place-items-center rounded-lg text-2xl leading-none text-slate-500 hover:text-ink">&times;</button>
+      </div>
+      <p class="mt-3 text-start leading-7 text-slate-600">{% translate "تقدر تبعت طلب تاني بلينك الدعوة." %}</p>
+      <form method="post" class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        {% csrf_token %}
+        <button type="button" data-close class="btn-ghost">{% translate "رجوع" %}</button>
+        <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-red-700 px-5 font-bold text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-300">{% translate "الغي الطلب" %}</button>
+      </form>
+    </div>
+  </dialog>
+  {% endif %}
+
 </div>
+{% endblock %}
+
+{% load static %}
+{% block scripts %}{{ block.super }}
+  <script src="{% static 'js/dialogs.js' %}" defer></script>
 {% endblock %}

@@ -2,6 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
 from analysis.service import get_student_analysis
+from groups.models import GroupMember
 
 
 @login_required
@@ -14,4 +15,7 @@ def me(request):
         return render(request, "dashboard/me.html", {"needs_handle": True})
 
     analysis = get_student_analysis(user.cf_handle)  # None until the first sync creates the profile
-    return render(request, "dashboard/me.html", {"needs_handle": False, "analysis": analysis})
+    memberships = GroupMember.objects.filter(user=user).select_related("group").order_by("group__name")
+    return render(request, "dashboard/me.html", {
+        "needs_handle": False, "analysis": analysis, "memberships": list(memberships),
+    })
