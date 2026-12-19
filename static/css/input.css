@@ -129,10 +129,8 @@
 .aa-fields input[name="code"] {
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 1.5rem;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  min-height: 3.5rem;
 }
 .aa-fields input[name="code"]::placeholder {
   font-family: var(--font-sans);
