@@ -1,11 +1,8 @@
 {% extends "account/base_entrance.html" %}
-{% load i18n socialaccount %}
+{% load i18n static socialaccount %}
 {% comment %}
-  Darb login. Our accounts have no passwords (settings: ACCOUNT_SIGNUP_FIELDS = ["email*"]),
-  so this page offers only:
-    1. GitHub (POST straight to the provider, no extra "Continue" page). It shows only
-       when a GitHub app is configured, so the page never crashes without one.
-    2. a one-time code sent to the email (posts to allauth's request-login-code view).
+  Darb login. Passwordless: GitHub, or a one-time code sent to the email.
+  Same layout as the code page (templates/account/base_confirm_code.html).
 {% endcomment %}
 
 {% block head_title %}{% translate "تسجيل الدخول" %}{% endblock head_title %}
@@ -13,19 +10,23 @@
 {% block content %}
   {% get_providers as socialaccount_providers %}
 
-  <h1 class="text-start text-2xl font-bold text-ink">{% translate "تسجيل الدخول" %}</h1>
-  <p class="mt-3 text-start text-slate-600">{% translate "ادخل بحساب GitHub، أو بكود يوصلك على الإيميل." %}</p>
+  <div class="text-center">
+    <img src="{% static 'img/favicon.svg' %}" alt="" width="48" height="48" class="mx-auto size-12">
+    <h1 class="mt-4 text-2xl font-bold text-ink">{% translate "ادخل على درب" %}</h1>
+    <p class="mt-2 text-slate-600">{% translate "بحساب GitHub، أو بكود يوصلك على الإيميل." %}</p>
+  </div>
 
   {% for provider in socialaccount_providers %}
     {% if provider.id == "github" %}
-      <form method="post" action="{% provider_login_url provider.id process='login' %}" class="mt-6">
+      <form method="post" action="{% provider_login_url provider.id process='login' %}" class="mt-8">
         {% csrf_token %}
-        <button type="submit" class="btn w-full bg-ink text-paper hover:bg-teal-dark">
+        <button type="submit" class="btn-ghost w-full">
+          <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
           {% translate "الدخول بـ GitHub" %}
         </button>
       </form>
 
-      <div class="my-6 flex items-center gap-3 text-sm text-slate-500" aria-hidden="true">
+      <div class="my-6 flex items-center gap-3 text-xs uppercase tracking-wide text-slate-400" aria-hidden="true">
         <span class="h-px flex-1 bg-slate-200"></span>
         <span>{% translate "أو" %}</span>
         <span class="h-px flex-1 bg-slate-200"></span>
@@ -33,7 +34,7 @@
     {% endif %}
   {% endfor %}
 
-  <form method="post" action="{% url 'account_request_login_code' %}" class="aa-fields mt-6 flex flex-col gap-3">
+  <form method="post" action="{% url 'account_request_login_code' %}" class="aa-fields flex flex-col gap-3">
     {% csrf_token %}
     <label for="login-email">{% translate "الإيميل" %}</label>
     <input id="login-email" name="email" type="email" required autocomplete="email" placeholder="name@example.com">
@@ -41,8 +42,5 @@
     <button type="submit" class="btn-primary w-full">{% translate "ابعتلي كود الدخول" %}</button>
   </form>
 
-  <p class="mt-6 text-start text-sm text-slate-600">
-    {% translate "مفيش حساب بالإيميل؟" %}
-    <a href="{% url 'account_signup' %}" class="link">{% translate "اعمل حساب" %}</a>
-  </p>
+  <p class="mt-8 text-center text-sm text-slate-600">{% translate "جديد على درب؟" %} <a href="{% url 'account_signup' %}" class="link">{% translate "اعمل حساب" %}</a></p>
 {% endblock content %}
