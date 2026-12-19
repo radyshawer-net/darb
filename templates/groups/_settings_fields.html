@@ -1,0 +1,30 @@
+{% load i18n %}{% comment %}Group settings fields. Used by the settings dialog (group page) and the fallback edit page.{% endcomment %}{% csrf_token %}
+<div class="aa-fields">
+  <label for="group-name" class="block text-start text-sm font-bold">{% translate "اسم المجموعة" %}</label>
+  <input id="group-name" name="name" type="text" required maxlength="{{ max_length }}" value="{{ group.name }}" class="mt-2 w-full">
+</div>
+<fieldset class="mt-6">
+  <legend class="text-start text-sm font-bold">{% translate "الانضمام" %}</legend>
+  <div class="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200 px-4">
+    <label class="flex cursor-pointer items-start justify-between gap-4 py-3">
+      <span class="text-start"><span class="block font-bold">{% translate "لينك الدعوة شغال" %}</span><span class="mt-0.5 block text-sm text-slate-500">{% translate "لو قفلته، محدش جديد يقدر ينضم لحد ما تفتحه تاني." %}</span></span>
+      <span class="relative mt-1 inline-flex shrink-0">
+        <input type="checkbox" name="accepting_members" class="peer sr-only" {% if group.accepting_members %}checked{% endif %}>
+        <span class="h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-teal-dark peer-focus-visible:ring-2 peer-focus-visible:ring-teal-light peer-focus-visible:ring-offset-2"></span>
+        <span class="absolute start-0.5 top-0.5 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5 rtl:peer-checked:-translate-x-5"></span>
+      </span>
+    </label>
+    <label class="flex cursor-pointer items-start justify-between gap-4 py-3">
+      <span class="text-start"><span class="block font-bold">{% translate "الانضمام بموافقتي" %}</span><span class="mt-0.5 block text-sm text-slate-500">{% translate "الطالب يبعت طلب، وانت توافق أو ترفض من صفحة المجموعة." %}</span></span>
+      <span class="relative mt-1 inline-flex shrink-0">
+        <input type="checkbox" name="require_approval" class="peer sr-only" {% if group.require_approval %}checked{% endif %}>
+        <span class="h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-teal-dark peer-focus-visible:ring-2 peer-focus-visible:ring-teal-light peer-focus-visible:ring-offset-2"></span>
+        <span class="absolute start-0.5 top-0.5 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5 rtl:peer-checked:-translate-x-5"></span>
+      </span>
+    </label>
+    <div class="aa-fields flex items-center justify-between gap-4 py-3">
+      <label for="max-members" class="text-start"><span class="block font-bold">{% translate "أقصى عدد طلبة" %}</span><span class="mt-0.5 block text-sm font-normal text-slate-500">{% translate "سيبه فاضي لو مفيش حد." %}</span></label>
+      <input id="max-members" name="max_members" type="number" min="1" max="{{ max_limit }}" inputmode="numeric" dir="ltr" placeholder="—" value="{{ group.max_members|default_if_none:"" }}" class="w-24 shrink-0 text-center">
+    </div>
+  </div>
+</fieldset>

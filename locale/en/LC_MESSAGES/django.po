@@ -468,3 +468,213 @@ msgstr "Open menu"
 
 msgid "اقفل القائمة"
 msgstr "Close menu"
+
+msgid "اسم المجموعة اتعدّل."
+msgstr "Group name updated."
+
+msgid "المجموعة %(name)s اتحذفت."
+msgstr "Group %(name)s deleted."
+
+msgid "تحذف المجموعة %(name)s؟"
+msgstr "Delete the group %(name)s?"
+
+msgid "هيتشال %(n)s طالب من المجموعة، ولينك الدعوة هيبطّل. حسابات الطلبة وتحليلهم مش هيتأثروا. مينفعش ترجع في الخطوة دي."
+msgstr "%(n)s student(s) will be removed from the group and the invite link will stop working. Student accounts and analysis are not affected. This cannot be undone."
+
+msgid "احذف المجموعة"
+msgstr "Delete group"
+
+msgid "لينك دعوة جديد اتعمل. اللينك القديم مبقاش شغال."
+msgstr "New invite link created. The old link no longer works."
+
+msgid "تعمل لينك دعوة جديد؟"
+msgstr "Create a new invite link?"
+
+msgid "اللينك القديم هيبطّل فورًا، والطلبة اللي في المجموعة هيفضلوا فيها. ابعت اللينك الجديد للي عايزهم بس."
+msgstr "The old link stops working right away; students already in the group stay. Send the new link only to the students you want."
+
+msgid "اعمل لينك جديد"
+msgstr "Create new link"
+
+msgid "%(handle)s اتشال من المجموعة."
+msgstr "%(handle)s was removed from the group."
+
+msgid "تشيل %(handle)s من المجموعة؟"
+msgstr "Remove %(handle)s from the group?"
+
+msgid "مش هيظهر في المجموعة تاني، وحسابه وتحليله مش هيتأثروا. ولو معاه لينك الدعوة يقدر ينضم تاني، فلو عايز تمنعه اعمل لينك دعوة جديد."
+msgstr "They will no longer appear in the group; their account and analysis are not affected. If they still have the invite link they can join again, so create a new invite link to stop that."
+
+msgid "شيل الطالب"
+msgstr "Remove student"
+
+msgid "خرجت من مجموعة %(name)s."
+msgstr "You left the group %(name)s."
+
+msgid "تخرج من مجموعة %(name)s؟"
+msgstr "Leave the group %(name)s?"
+
+msgid "المدرب مش هيشوف مستواك ولا محاولاتك تاني. تقدر ترجع تاني بلينك الدعوة."
+msgstr "The coach will no longer see your level or attempts. You can rejoin with the invite link."
+
+msgid "اخرج من المجموعة"
+msgstr "Leave group"
+
+msgid "رجوع"
+msgstr "Back"
+
+msgid "تعديل المجموعة"
+msgstr "Edit group"
+
+msgid "اسم المجموعة"
+msgstr "Group name"
+
+msgid "احفظ"
+msgstr "Save"
+
+msgid "تعديل الاسم"
+msgstr "Rename"
+
+msgid "إجراءات"
+msgstr "Actions"
+
+msgid "شيل"
+msgstr "Remove"
+
+msgid "اللينك اتسرّب؟ اعمل لينك جديد"
+msgstr "Link leaked? Create a new one"
+
+msgid "طلبك اتبعت. هتنضم لما مدرب المجموعة يوافق."
+msgstr "Request sent. You will join when the group coach approves."
+
+msgid "أقصى عدد طلبة لازم يكون رقم من 1 لـ 500، أو سيبه فاضي."
+msgstr "The member limit must be a number from 1 to 500, or left empty."
+
+msgid "إعدادات المجموعة اتحفظت."
+msgstr "Group settings saved."
+
+msgid "الانضمام اتفتح. لينك الدعوة شغال تاني."
+msgstr "Joining is open. The invite link works again."
+
+msgid "الانضمام اتقفل. لينك الدعوة مش هيقبل طلبة جداد."
+msgstr "Joining is closed. The invite link will not accept new students."
+
+msgid "المجموعة كاملة. زوّد أقصى عدد طلبة من الإعدادات الأول."
+msgstr "The group is full. Raise the member limit in the settings first."
+
+msgid "%(handle)s انضم للمجموعة."
+msgstr "%(handle)s joined the group."
+
+msgid "إعدادات المجموعة"
+msgstr "Group settings"
+
+msgid "أقصى عدد طلبة"
+msgstr "Member limit"
+
+msgid "سيبه فاضي لو مفيش حد."
+msgstr "Leave empty for no limit."
+
+msgid "لينك الدعوة شغال"
+msgstr "Invite link is open"
+
+msgid "لو قفلته، محدش جديد يقدر ينضم لحد ما تفتحه تاني."
+msgstr "When closed, nobody new can join until you open it again."
+
+msgid "الانضمام بموافقتي"
+msgstr "I approve each student"
+
+msgid "الطالب يبعت طلب، وانت توافق أو ترفض من صفحة المجموعة."
+msgstr "Students send a request, and you approve or reject it from the group page."
+
+msgid "طلبك مستني موافقة مدرب المجموعة."
+msgstr "Your request is waiting for the group coach's approval."
+
+msgid "الغي الطلب"
+msgstr "Cancel request"
+
+msgid "المجموعة مش بتقبل طلبة جداد دلوقتي. كلّم المدرب."
+msgstr "This group is not accepting new students right now. Contact the coach."
+
+msgid "المجموعة كاملة. كلّم المدرب."
+msgstr "This group is full. Contact the coach."
+
+msgid "المدرب لازم يوافق على طلبك الأول."
+msgstr "The coach has to approve your request first."
+
+msgid "ابعت طلب انضمام"
+msgstr "Send join request"
+
+msgid "الانضمام مقفول حاليًا: لينك الدعوة مش هيقبل طلبة جداد."
+msgstr "Joining is closed: the invite link will not accept new students."
+
+msgid "طلبات الانضمام"
+msgstr "Join requests"
+
+msgid "وافق"
+msgstr "Approve"
+
+msgid "ارفض"
+msgstr "Reject"
+
+msgid "وقّف الانضمام"
+msgstr "Close joining"
+
+msgid "افتح الانضمام"
+msgstr "Open joining"
+
+msgid "الانضمام مفتوح"
+msgstr "Joining open"
+
+msgid "الانضمام مقفول"
+msgstr "Joining closed"
+
+msgid "بموافقتك"
+msgstr "Approval required"
+
+msgid "طالب"
+msgstr "students"
+
+msgid "منطقة الخطر"
+msgstr "Danger zone"
+
+msgid "حذف المجموعة بيشيل كل الطلبة منها وبيبطّل لينك الدعوة."
+msgstr "Deleting the group removes all its students and disables the invite link."
+
+msgid "اقفل"
+msgstr "Close"
+
+msgid "الانضمام"
+msgstr "Joining"
+
+msgid "طلبك مستني موافقة المدرب"
+msgstr "Waiting for the coach to approve"
+
+msgid "تخرج من المجموعة؟"
+msgstr "Leave this group?"
+
+msgid "تلغي طلب الانضمام؟"
+msgstr "Cancel your join request?"
+
+msgid "تقدر تبعت طلب تاني بلينك الدعوة."
+msgstr "You can send a new request with the invite link."
+
+msgid "تشيل الطالب ده من المجموعة؟"
+msgstr "Remove this student from the group?"
+
+msgid "ترفض طلب الانضمام؟"
+msgstr "Reject this join request?"
+
+msgid "الطالب مش هيدخل المجموعة، ويقدر يبعت طلب تاني بلينك الدعوة."
+msgstr "The student will not join the group, and can send a new request with the invite link."
+
+msgid "تقدر تخرج من المجموعة من لوحتك."
+msgstr "You can leave the group from your dashboard."
+
+msgid "تقدر تلغي الطلب من لوحتك."
+msgstr "You can cancel the request from your dashboard."
+
+msgid "مستني الموافقة"
+msgstr "awaiting approval"
+
+msgid "اخرج"
+msgstr "Leave"
