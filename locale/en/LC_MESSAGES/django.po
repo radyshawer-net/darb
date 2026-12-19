@@ -716,3 +716,102 @@ msgstr "awaiting approval"
 
 msgid "اخرج"
 msgstr "Leave"
+
+msgid "بعتنالك كود على %(recipient)s. الكود صالح لوقت قصير، فاكتبه على طول."
+msgstr "We sent a code to %(recipient)s. It expires soon, so enter it now."
+
+msgid "ابعتلي كود جديد"
+msgstr "Send me a new code"
+
+msgid "ابدأ من الأول"
+msgstr "Start over"
+
+msgid "الكود ما وصلش خلال دقيقة؟"
+msgstr "No code after a minute?"
+
+msgid "بص في الـ Spam الأول. ولو جالك إيميل بيقول إن مفيش حساب بالإيميل ده، أو إن عندك حساب بالفعل، دوس «ابدأ من الأول» واختار: «اعمل حساب» لو دي أول مرة ليك، أو «ابعتلي كود الدخول» لو عندك حساب."
+msgstr "Check your Spam folder first. If an email says there is no account with this address, or that you already have one, press \"Start over\" and choose \"Create an account\" if this is your first time, or \"Send me a sign-in code\" if you already have an account."
+
+msgid "غيّر الإيميل"
+msgstr "Change email"
+
+msgid "اكتب كود الدخول"
+msgstr "Enter your sign-in code"
+
+msgid "تأكيد الإيميل"
+msgstr "Email verification"
+
+msgid "اكتب كود تأكيد الإيميل"
+msgstr "Enter your email verification code"
+
+msgid "استخدم إيميل تاني"
+msgstr "Use a different email"
+
+msgid "حد (غالباً إنت) حاول يدخل على درب بالإيميل ده: %(email)s\n\nبس مفيش حساب على درب بالإيميل ده. لو دي أول مرة ليك، اعمل حساب من اللينك ده، وهيوصلك كود تأكيد:"
+msgstr "Someone (probably you) tried to sign in to Darb with this email: %(email)s\n\nThere is no Darb account with this email. If this is your first time, create an account with the link below and we will send you a confirmation code:"
+
+msgid "لو مش إنت اللي حاولت، تجاهل الإيميل ده."
+msgstr "If this was not you, you can ignore this email."
+
+msgid "مفيش حساب بالإيميل ده"
+msgstr "No account with this email"
+
+msgid "أول مرة على درب؟"
+msgstr "First time on Darb?"
+
+msgid "الكود بيوصل للحسابات الموجودة بس، فاعمل حساب الأول."
+msgstr "Sign-in codes go to existing accounts only, so create an account first."
+
+msgid "اعمل حساب على درب"
+msgstr "Create your Darb account"
+
+msgid "سجّل بحساب GitHub، أو بإيميلك وهيوصلك كود تأكيد."
+msgstr "Sign up with GitHub, or with your email and we will send you a confirmation code."
+
+msgid "ابعتلي كود التأكيد"
+msgstr "Send me a confirmation code"
+
+msgid "عندك حساب بالفعل؟"
+msgstr "Already have an account?"
+
+msgid "ادخل بكود يوصلك على الإيميل."
+msgstr "Sign in with a code sent to your email."
+
+msgid "ادخل"
+msgstr "Sign in"
+
+msgid "بعتنالك كود على %(recipient)s."
+msgstr "We sent a code to %(recipient)s."
+
+msgid "بص في الـ Spam، أو"
+msgstr "Check your Spam folder, or"
+
+msgid "ولو الإيميل اللي وصلك بيقول إن مفيش حساب، أو إن عندك حساب بالفعل:"
+msgstr "If the email you got says there is no account, or that you already have one:"
+
+msgid "اعمل حساب جديد"
+msgstr "Create a new account"
+
+msgid "ادخل بحساب موجود"
+msgstr "Sign in to my account"
+
+msgid "ما وصلكش الكود؟ بص في الـ Spam."
+msgstr "Didn't get it? Check your Spam folder."
+
+msgid "ابعت كود جديد"
+msgstr "Resend code"
+
+msgid "عايز تبدأ من جديد؟"
+msgstr "Want to start over?"
+
+msgid "ادخل على درب"
+msgstr "Sign in to Darb"
+
+msgid "بحساب GitHub، أو بكود يوصلك على الإيميل."
+msgstr "With GitHub, or with a code sent to your email."
+
+msgid "بحساب GitHub، أو بإيميلك وهيوصلك كود تأكيد."
+msgstr "With GitHub, or with your email and a confirmation code."
+
+msgid "جديد على درب؟"
+msgstr "New to Darb?"

@@ -1,0 +1,9 @@
+{% extends "account/base_confirm_code.html" %}
+{% load i18n %}
+{% load allauth account %}
+{% block head_title %}{% translate "تأكيد الإيميل" %}{% endblock head_title %}
+{% block title %}{% translate "اكتب كود تأكيد الإيميل" %}{% endblock %}
+{% block recipient %}<span dir="ltr" class="font-bold">{{ email }}</span>{% endblock %}
+{% block action_url %}{% url 'account_email_verification_sent' %}{% endblock %}
+{% block extra_tags %}email,verification{% endblock %}
+{% block change_title %}{% translate "استخدم إيميل تاني" %}{% endblock %}

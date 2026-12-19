@@ -1,0 +1,126 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n %}
+{% load allauth account %}
+{% comment %}
+  Darb copy of allauth 65.23.1's base_confirm_code.html (login code + email verification code).
+  Centered page: icon, title, recipient, one big code field (style in static/css/input.css), one button.
+  Visitors who are not signed in also get "start over" links: each one ends the pending step
+  (POST to logout, like allauth's own Cancel) and opens the sign-up or the login page.
+  Signed-in users keep a normal "Back" button instead, so they are never logged out from here.
+{% endcomment %}
+{% block content %}
+    {% setvar title_ %}
+        {% block title %}{% endblock %}
+    {% endsetvar %}
+    {% setvar action_url %}
+        {% block action_url %}{% endblock %}
+    {% endsetvar %}
+    {% setvar extra_tags %}
+        {% block extra_tags %}{% endblock %}
+    {% endsetvar %}
+    {% setvar form_tags %}
+        entrance,{{ extra_tags }}
+    {% endsetvar %}
+    {% setvar submit_button_tags %}
+        confirm,{{ extra_tags }}
+    {% endsetvar %}
+    {% setvar recipient %}
+        {% block recipient %}{% endblock %}
+    {% endsetvar %}
+
+    <div class="text-center">
+        <span class="mx-auto grid size-14 place-items-center rounded-full bg-emerald-50 text-teal-dark" aria-hidden="true"><svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <h1 class="mt-4 text-2xl font-bold text-ink">{{ title_ }}</h1>
+        <p class="mt-2 text-slate-600">{% blocktranslate %}بعتنالك كود على {{ recipient }}.{% endblocktranslate %}</p>
+    </div>
+
+    {% element form form=verify_form method="post" action=action_url tags=form_tags %}
+        {% slot body %}
+            {% csrf_token %}
+            {% element fields form=verify_form unlabeled=True %}
+            {% endelement %}
+            {{ redirect_field }}
+        {% endslot %}
+        {% slot actions %}
+            {% element button_group %}
+                {% element button type="submit" tags=submit_button_tags %}
+                    {% translate "تأكيد" %}
+                {% endelement %}
+                {% if user.is_authenticated %}
+                    {% if cancel_url %}
+                        {% element button href=cancel_url tags="outline,cancel" %}
+                            {% translate "رجوع" %}
+                        {% endelement %}
+                    {% else %}
+                        {% element button type="submit" form="logout-from-stage" tags="outline,cancel" %}
+                            {% translate "رجوع" %}
+                        {% endelement %}
+                    {% endif %}
+                {% endif %}
+            {% endelement %}
+        {% endslot %}
+    {% endelement %}
+
+    <p class="mt-5 text-center text-sm text-slate-600">
+        {% translate "ما وصلكش الكود؟ بص في الـ Spam." %}
+        {% if can_resend %}<button type="submit" form="resend" class="link">{% translate "ابعت كود جديد" %}</button>{% endif %}
+    </p>
+
+    {% if not user.is_authenticated %}
+        <div class="mt-6 border-t border-slate-200 pt-5 text-center text-sm text-slate-600">
+            <p>{% translate "عايز تبدأ من جديد؟" %}</p>
+            <p class="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                <button type="submit" form="restart-signup" class="link">{% translate "اعمل حساب جديد" %}</button>
+                <span class="text-slate-300" aria-hidden="true">|</span>
+                <button type="submit" form="restart-login" class="link">{% translate "ادخل بحساب موجود" %}</button>
+            </p>
+        </div>
+        <form id="restart-signup" method="post" action="{% url 'account_logout' %}">
+            <input type="hidden" name="next" value="{% url 'account_signup' %}">
+            {% csrf_token %}
+        </form>
+        <form id="restart-login" method="post" action="{% url 'account_logout' %}">
+            <input type="hidden" name="next" value="{% url 'account_login' %}">
+            {% csrf_token %}
+        </form>
+    {% endif %}
+
+    <form id="resend" method="post" action="{{ action_url }}">
+        <input type="hidden" name="action" value="resend">
+        {{ redirect_field }}
+        {% csrf_token %}
+    </form>
+    {% if not cancel_url %}
+        <form id="logout-from-stage"
+              method="post"
+              action="{% url 'account_logout' %}">
+            <input type="hidden" name="next" value="{% url 'account_login' %}">
+            {% csrf_token %}
+        </form>
+    {% endif %}
+    {% setvar summary_ %}
+        {% block change_title %}{% endblock %}
+    {% endsetvar %}
+    {% if can_change %}
+        {% element details open=change_form.errors %}
+            {% slot summary %}
+                {{ summary_ }}
+            {% endslot %}
+            {% slot body %}
+                {% element form form=change_form method="post" action=action_url %}
+                    {% slot body %}
+                        {% csrf_token %}
+                        {% element fields form=change_form unlabeled=True %}
+                        {% endelement %}
+                        {{ redirect_field }}
+                    {% endslot %}
+                    {% slot actions %}
+                        {% element button name="action" value="change" type="submit" %}
+                            {% translate "غيّر الإيميل" %}
+                        {% endelement %}
+                    {% endslot %}
+                {% endelement %}
+            {% endslot %}
+        {% endelement %}
+    {% endif %}
+{% endblock content %}

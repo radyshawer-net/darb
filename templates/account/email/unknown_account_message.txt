@@ -1,0 +1,9 @@
+{% extends "account/email/base_message.txt" %}
+{% load i18n %}
+{% block content %}{% autoescape off %}{% blocktranslate %}حد (غالباً إنت) حاول يدخل على درب بالإيميل ده: {{ email }}
+
+بس مفيش حساب على درب بالإيميل ده. لو دي أول مرة ليك، اعمل حساب من اللينك ده، وهيوصلك كود تأكيد:{% endblocktranslate %}
+
+{{ signup_url }}
+
+{% translate "لو مش إنت اللي حاولت، تجاهل الإيميل ده." %}{% endautoescape %}{% endblock content %}

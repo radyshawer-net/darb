@@ -1,0 +1,8 @@
+{% extends "account/base_confirm_code.html" %}
+{% load i18n %}
+{% load allauth account %}
+{% block head_title %}{% translate "تسجيل الدخول" %}{% endblock head_title %}
+{% block title %}{% translate "اكتب كود الدخول" %}{% endblock %}
+{% block recipient %}{% if email %}<span dir="ltr" class="font-bold">{{ email }}</span>{% else %}<span dir="ltr" class="font-bold">{{ phone }}</span>{% endif %}{% endblock %}
+{% block action_url %}{% url 'account_confirm_login_code' %}{% endblock %}
+{% block extra_tags %}login{% endblock %}
