@@ -163,7 +163,7 @@
     <p class="mt-1 text-start text-sm text-slate-600">{% translate "أي حد معاه اللينك ده يقدر ينضم، فابعته لطلبة المجموعة بس." %}</p>
     <div class="mt-3 flex flex-col gap-3 sm:flex-row">
       <label for="invite-url" class="sr-only">{% translate "لينك الدعوة" %}</label>
-      <input id="invite-url" type="text" readonly value="{{ invite_url }}" dir="ltr" class="flex-1">
+      <input id="invite-url" type="text" readonly value="{{ invite_url }}" dir="ltr" class="min-w-0 flex-1">
       <button type="button" class="btn-ghost" data-copy="invite-url" data-done="{% translate 'اتنسخ' %}">{% translate "انسخ اللينك" %}</button>
     </div>
     <div class="mt-4 flex flex-wrap gap-2">
@@ -177,20 +177,20 @@
 
 
   {# ---------- Dialogs (static/js/dialogs.js). Each one is also a normal page without JavaScript. ---------- #}
-  <dialog id="settings-dialog" aria-labelledby="settings-title" class="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto rounded-2xl bg-white p-0 text-ink shadow-xl backdrop:bg-ink/60">
-    <form method="post" action="{% url 'group_edit' group.pk %}">
-      <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3 sm:px-6">
+  <dialog id="settings-dialog" aria-labelledby="settings-title" class="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-hidden rounded-2xl bg-white p-0 text-ink shadow-xl backdrop:bg-ink/60">
+    <form method="post" action="{% url 'group_edit' group.pk %}" class="flex max-h-[90dvh] flex-col">
+      <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-5 py-2 sm:px-6 sm:py-3">
         <h2 id="settings-title" class="text-start text-lg font-bold">{% translate "إعدادات المجموعة" %}</h2>
         <button type="button" data-close aria-label="{% translate 'اقفل' %}" class="grid min-h-11 min-w-11 place-items-center rounded-lg text-2xl leading-none text-slate-500 hover:text-ink">&times;</button>
       </div>
-      <div class="px-5 py-5 sm:px-6">
+      <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-6 sm:py-5">
         {% include "groups/_settings_fields.html" %}
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-5 py-3 sm:px-6">
+      <div class="flex shrink-0 items-center justify-between gap-2 border-t border-slate-100 px-4 py-3 sm:px-6">
         <a href="{% url 'group_delete' group.pk %}" data-dialog="delete-dialog"
-           class="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-bold text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-300">
+           class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl px-2 font-bold text-red-700 sm:px-3 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-300">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-          {% translate "احذف المجموعة" %}
+          <span class="sr-only sm:not-sr-only">{% translate "احذف المجموعة" %}</span>
         </a>
         <div class="flex gap-3">
           <button type="button" data-close class="btn-ghost">{% translate "رجوع" %}</button>
