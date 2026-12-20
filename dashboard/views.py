@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import render
@@ -21,6 +22,7 @@ def me(request):
     memberships = GroupMember.objects.filter(user=user).select_related("group").order_by("group__name")
     return render(request, "dashboard/me.html", {
         "needs_handle": False, "analysis": analysis, "memberships": list(memberships),
+        "ai_enabled": bool(settings.AI_API_KEY),
     })
 
 

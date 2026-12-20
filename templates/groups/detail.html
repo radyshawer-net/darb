@@ -56,6 +56,10 @@
           <p class="mt-2 text-start text-slate-300">
             {% blocktranslate with n=summary.suggestion.count total=summary.total %}{{ n }} من {{ total }} طلبة عندهم ضعف فيه، وده أكتر موضوع مشترك في المجموعة.{% endblocktranslate %}
           </p>
+          {% if ai_enabled %}
+            <button type="button" data-plan-url="{% url 'ai_lesson_plan' group.pk %}"
+                    class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-light px-4 font-bold text-ink hover:bg-white">✨ {% translate "خطة الحصة" %}</button>
+          {% endif %}
         {% else %}
           <h2 id="next-title" class="mt-2 text-start text-xl font-bold">{% translate "لسه مفيش بيانات كفاية لاقتراح" %}</h2>
           <p class="mt-2 text-start text-slate-300">{% translate "الاقتراح بيظهر لما تحليل الطلبة يجهز." %}</p>
@@ -236,6 +240,29 @@
     </div>
   </dialog>
 
+    {% if ai_enabled and summary.suggestion %}
+    {# ---------- AI lesson plan window (static/js/ai.js) ---------- #}
+    <dialog id="plan-dialog" aria-labelledby="plan-title" class="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto rounded-2xl bg-white p-0 text-ink shadow-xl backdrop:bg-ink/60"
+            data-error="{% translate 'مش قادرين نجيب ده دلوقتي، جرّب كمان شوية.' %}">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3 sm:px-6">
+        <div class="min-w-0 text-start">
+          <p class="text-xs font-bold text-teal-dark">✨ {% translate "خطة الحصة" %}</p>
+          <h2 id="plan-title" class="text-lg font-bold" dir="auto">{{ summary.suggestion.tag }} · <span class="ltr">{{ summary.suggestion.lo }}–{{ summary.suggestion.hi }}</span></h2>
+        </div>
+        <button type="button" data-close aria-label="{% translate 'اقفل' %}" class="grid min-h-11 min-w-11 place-items-center rounded-lg text-2xl leading-none text-slate-500 hover:text-ink">&times;</button>
+      </div>
+      <div class="px-5 py-4 sm:px-6">
+        <div data-plan-body class="space-y-2 text-start text-sm leading-7 text-slate-700" aria-live="polite"></div>
+        <p data-plan-loading class="animate-pulse text-start text-sm text-slate-500" hidden>{% translate "بنجهّز الخطة…" %}</p>
+        <p class="mt-4 text-start text-xs text-slate-500">{% translate "خطة بالذكاء الاصطناعي من بيانات المجموعة، راجعها قبل الحصة." %}</p>
+      </div>
+      <div class="flex justify-end border-t border-slate-100 px-5 py-3 sm:px-6">
+        <button type="button" data-close class="btn-ghost">{% translate "اقفل" %}</button>
+      </div>
+      <form data-ai-csrf hidden>{% csrf_token %}</form>
+    </dialog>
+  {% endif %}
+
   <dialog id="delete-dialog" aria-labelledby="delete-title" class="m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto rounded-2xl bg-white p-0 text-ink shadow-xl backdrop:bg-ink/60">
     <div class="p-5 sm:p-6">
       <h2 id="delete-title" class="text-start text-xl font-bold">{% blocktranslate with name=group.name %}تحذف المجموعة {{ name }}؟{% endblocktranslate %}</h2>
@@ -265,4 +292,5 @@
 {% block scripts %}
   <script src="{% static 'js/copy-link.js' %}" defer></script>
   <script src="{% static 'js/dialogs.js' %}" defer></script>
+  <script src="{% static 'js/ai.js' %}" defer></script>
 {% endblock %}

@@ -5,6 +5,7 @@
     /groups/<id>/students/<handle>/       that group's coach only      (reuses the student dashboard)
     /join/<invite_code>/                  verified student: confirm + join
 """
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError
@@ -135,6 +136,7 @@ def group_detail(request, group_id: int):
     return render(request, "groups/detail.html", {
         "group": group, "rows": rows, "invite_url": invite_url, "summary": summarize_group(rows),
         "max_length": MAX_NAME_LENGTH, "max_limit": MAX_MEMBERS_LIMIT,
+        "ai_enabled": bool(settings.AI_API_KEY),
         "pending": list(group.memberships.filter(status=GroupMember.Status.PENDING).order_by("joined_at")),
     })
 

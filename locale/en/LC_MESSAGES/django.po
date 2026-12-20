@@ -815,3 +815,36 @@ msgstr "With GitHub, or with your email and a confirmation code."
 
 msgid "جديد على درب؟"
 msgstr "New to Darb?"
+
+msgid "تلميح"
+msgstr "Hint"
+
+msgid "تلميح أكتر"
+msgstr "More hint"
+
+msgid "بنكتب التلميح…"
+msgstr "Writing a hint…"
+
+msgid "تلميح بالذكاء الاصطناعي، وممكن يغلط."
+msgstr "AI hint. It can be wrong."
+
+msgid "خطة الحصة"
+msgstr "Lesson plan"
+
+msgid "بنجهّز الخطة…"
+msgstr "Preparing the plan…"
+
+msgid "خطة بالذكاء الاصطناعي من بيانات المجموعة، راجعها قبل الحصة."
+msgstr "AI plan from the group's data. Review it before the session."
+
+msgid "مش قادرين نجيب ده دلوقتي، جرّب كمان شوية."
+msgstr "We can't get this right now. Please try again in a bit."
+
+msgid "طلبات كتير. جرّب كمان شوية."
+msgstr "Too many requests. Please try again in a bit."
+
+msgid "مش متأكدين من المسألة دي. ارجع لنصها على Codeforces."
+msgstr "We are not sure about this problem. Please read its statement on Codeforces."
+
+msgid "افتح المسألة على Codeforces"
+msgstr "Open the problem on Codeforces"

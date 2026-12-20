@@ -268,3 +268,11 @@ if TESTING:
     # The tests provoke 400/403/404/429/503 answers and Codeforces failures on purpose;
     # keep those log lines out of the test output (assertLogs still sees them).
     LOGGING["loggers"] = {"django.request": {"level": "CRITICAL"}, "django.security": {"level": "CRITICAL"}}
+
+
+# ------------------------------------------------------------ AI (optional)
+# OpenAI-compatible API, called from the server only. Empty key = the AI buttons are hidden.
+AI_API_KEY = env_str("AI_API_KEY")
+AI_BASE_URL = env_str("AI_BASE_URL", "https://abliterator.ai/v1")
+AI_MODEL = env_str("AI_MODEL", "deepseek-v4.1-flash-abliterated")
+AI_TIMEOUT = env_int("AI_TIMEOUT", 45)
