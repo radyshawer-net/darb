@@ -816,6 +816,17 @@ msgstr "With GitHub, or with your email and a confirmation code."
 msgid "جديد على درب؟"
 msgstr "New to Darb?"
 
+msgid "الـ handle الحالي:"
+msgstr "Current handle:"
+
+msgid "هيفضل شغال لحد ما تأكد الجديد، ومجموعاتك هتنتقل معاك."
+msgstr "It stays active until you verify the new one, and your groups move with you."
+
+msgid "رجوع للوحتي"
+msgstr "Back to my dashboard"
+
+msgid "ده الـ handle المربوط بحسابك دلوقتي. اكتب handle تاني لو عايز تغيّره."
+msgstr "This handle is already linked to your account. Type a different one to change it."
 msgid "تلميح"
 msgstr "Hint"
 

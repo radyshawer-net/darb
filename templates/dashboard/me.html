@@ -86,13 +86,21 @@
         <a href="https://codeforces.com/profile/{{ analysis.handle|urlencode }}" target="_blank" rel="noopener noreferrer" class="link ltr">{{ analysis.handle }}</a>
         <span class="sr-only">{% if coach_view %}{% translate "ملفه على Codeforces" %}{% else %}{% translate "ملفك على Codeforces" %}{% endif %} {% translate "(بيفتح في تاب جديد)" %}</span>
       </h1>
+        <div class="ms-auto flex shrink-0 gap-2">
+        {% if not coach_view %}
+          <a href="{% url 'handle_start' %}" title="{% translate 'غيّر الـ handle' %}" class="btn-ghost inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span class="sr-only sm:not-sr-only">{% translate "غيّر الـ handle" %}</span>
+          </a>
+        {% endif %}
         {% if memberships and not coach_view %}
-          <a href="#groups-dialog" data-dialog="groups-dialog" class="btn-ghost inline-flex shrink-0 items-center gap-2">
+          <a href="#groups-dialog" data-dialog="groups-dialog" title="{% translate 'مجموعاتي' %}" class="btn-ghost inline-flex min-h-11 shrink-0 items-center gap-2">
             <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            {% translate "مجموعاتي" %}
+            <span class="sr-only sm:not-sr-only">{% translate "مجموعاتي" %}</span>
             <span dir="ltr" class="rounded-full bg-slate-100 px-2 text-sm">{{ memberships|length }}</span>
           </a>
         {% endif %}
+        </div>
       </div>
       <dl class="mt-4 grid grid-cols-2 gap-4">
         <div class="rounded-xl bg-paper p-4">
