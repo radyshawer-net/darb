@@ -33,6 +33,13 @@
     <p class="mt-2 text-start text-slate-600">{% translate "عشان نتأكد إن الحساب بتاعك فعلاً، ومحدش يقدر يربط حساب حد تاني." %}</p>
 
     {% if step == 1 %}
+      {% if request.user.cf_verified and request.user.cf_handle %}
+        <section class="mt-6 rounded-xl bg-paper p-4 text-start text-sm leading-7 text-slate-700">
+          <p>{% translate "الـ handle الحالي:" %} <span class="ltr font-bold text-ink">{{ request.user.cf_handle }}</span></p>
+          <p>{% translate "هيفضل شغال لحد ما تأكد الجديد، ومجموعاتك هتنتقل معاك." %}</p>
+          <a href="{% url 'me' %}" class="link mt-1 inline-block">{% translate "رجوع للوحتي" %}</a>
+        </section>
+      {% endif %}
       <form method="post" class="card aa-fields mt-6 flex flex-col gap-3">
         {% csrf_token %}
         <input type="hidden" name="action" value="start">

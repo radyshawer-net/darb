@@ -66,6 +66,11 @@ def handle_start(request):
             return render(request, "accounts/handle.html", {
                 "step": 1, "error": ERRORS[str(e)], "typed": request.POST.get("handle", ""),
             }, status=400)
+        if user.cf_verified and user.cf_handle.lower() == handle.lower():
+            return render(request, "accounts/handle.html", {
+                "step": 1, "typed": handle,
+                "error": _("ده الـ handle المربوط بحسابك دلوقتي. اكتب handle تاني لو عايز تغيّره."),
+            }, status=400)
         if v.handle_taken(handle, user):
             return render(request, "accounts/handle.html", {
                 "step": 1, "typed": handle,
@@ -118,7 +123,8 @@ def handle_verify(request):
             # another account's old row with this handle, and this account's rows with an older handle.
             from groups.models import GroupMember  # local import: accounts must not depend on groups at load time
             GroupMember.objects.filter(handle__iexact=attempt.handle).exclude(user=user).delete()
-            GroupMember.objects.filter(user=user).exclude(handle__iexact=attempt.handle).delete()
+            # Changing your handle keeps your groups: the rows follow the new handle.
+            GroupMember.objects.filter(user=user).exclude(handle__iexact=attempt.handle).update(handle=attempt.handle)
     except IntegrityError:  # someone else verified the same handle a moment ago
         messages.error(request, _("الـ handle ده مربوط بحساب تاني على درب. لو ده حسابك، كلّم فريق درب."))
         return redirect("handle_start")

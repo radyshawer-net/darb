@@ -72,6 +72,35 @@ class HandleLinkTests(TestCase):
         self.assertTrue(self.user.cf_verified)
         self.assertEqual(self.user.cf_handle, "Tourist_X")
 
+    def test_change_handle_keeps_groups(self):
+        from groups.models import Group, GroupMember
+        from accounts.models import Role
+        self.user.cf_handle, self.user.cf_verified = "Old_One", True
+        self.user.save()
+        coach = User.objects.create(email="c@example.com", role=Role.COACH)
+        group = Group.objects.create(coach=coach, name="G")
+        GroupMember.objects.create(group=group, user=self.user, handle="Old_One")
+        page = self.client.get(reverse("handle_start"))
+        self.assertContains(page, "Old_One")
+        with patch("codeforces.cf_api.call", side_effect=fake_cf()):
+            self.start()
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.cf_handle, "Old_One")  # unchanged until verified
+        key = HandleVerification.objects.get(user=self.user, status="pending").problem_key
+        with patch("codeforces.cf_api.call", side_effect=fake_cf(ce_on=key)):
+            self.client.post(reverse("handle_verify"))
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.cf_handle, "Tourist_X")
+        self.assertEqual(GroupMember.objects.get(group=group, user=self.user).handle, "Tourist_X")
+
+    @patch("codeforces.cf_api.call", side_effect=fake_cf())
+    def test_same_handle_is_refused(self, _):
+        self.user.cf_handle, self.user.cf_verified = "Tourist_X", True
+        self.user.save()
+        r = self.start("tourist_x")
+        self.assertEqual(r.status_code, 400)
+        self.assertFalse(HandleVerification.objects.exists())
+
     def test_verify_without_compile_error_stays_pending(self):
         with patch("codeforces.cf_api.call", side_effect=fake_cf()):
             self.start()
