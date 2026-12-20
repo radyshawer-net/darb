@@ -142,6 +142,6 @@ Server deployment: [deploy/DEPLOY.md](deploy/DEPLOY.md).
 | | Role |
 |---|---|
 | **Rady Shawer** (team lead) | analysis engine, recommendations, AI hints and lesson plans, front-end JavaScript |
-| **Hegazi** | Django backend: accounts, Codeforces sync, groups, database |
+| **Mohamed** | Django backend: accounts, Codeforces sync, groups, database |
 | **Salma** | product design, templates and CSS, Arabic/English UI |
 | **Sameh** | Docker, deployment, nginx and Cloudflare, security review |
