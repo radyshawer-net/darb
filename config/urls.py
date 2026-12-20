@@ -20,6 +20,7 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
 from dashboard import views as dashboard_views
+from dashboard import ai_views as dashboard_ai
 from groups import views as group_views
 from groups import manage_views as group_manage
 from accounts import views as account_views
@@ -29,6 +30,8 @@ urlpatterns = [
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path("me/", dashboard_views.me, name="me"),
     path("me/status/", dashboard_views.me_status, name="me_status"),
+    path("hints/<str:key>/<int:level>/", dashboard_ai.ai_hint, name="ai_hint"),
+    path("groups/<int:group_id>/plan/", dashboard_ai.ai_lesson_plan, name="ai_lesson_plan"),
     path("handle/start/", account_views.handle_start, name="handle_start"),
     path("handle/verify/", account_views.handle_verify, name="handle_verify"),
     path("groups/", group_views.groups_home, name="groups"),
