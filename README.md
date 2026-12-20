@@ -44,24 +44,22 @@ Everything works in **Arabic and English**, on phones and laptops.
 |---|---|---|
 | ![Hint](docs/screenshots/hint.png) | ![Lesson plan](docs/screenshots/plan.png) | ![Group](docs/screenshots/group.png) |
 
-## The student trial
-
-<!-- Fill in from the trial on 20 December. Real numbers only. -->
-On 20 December we opened Darb to students from our faculty.
-
-| | |
+| On a phone | In Arabic |
 |---|---|
-| Students who signed up | **TODO** |
-| Handles verified | **TODO** |
-| Coaches / groups | **TODO** |
+| ![Phone](docs/screenshots/mobile.png) | ![Arabic lesson plan](docs/screenshots/plan-ar.png) |
 
-What they told us:
+## How we tested it
 
-> "TODO: a real quote" — student
->
-> "TODO: a real quote" — student
+Darb is tested in two ways:
 
-What we changed because of it: **TODO** (for example: the change-handle button came from this kind of feedback).
+- **108 automated tests** run on every change (the Codeforces and AI APIs are always mocked).
+- **End-to-end with real Codeforces accounts**: our team used the live site as students and as a coach:
+  signing up, proving a handle with a Compilation Error, joining a group by invite link,
+  hints at all 3 levels, lesson plans, changing a handle, on phones and laptops, in Arabic and English.
+  Small issues we found this way were fixed before release (for example, the buttons on small phones,
+  and re-linking the same handle).
+
+An open trial with students from our faculty is the next step (see the roadmap).
 
 ## How the analysis works
 
@@ -107,7 +105,7 @@ Full details in [SECURITY.md](SECURITY.md).
 ## In numbers
 
 - **108 automated tests** (the AI and Codeforces APIs are always mocked)
-- **32 pull requests**, each reviewed by a teammate before merge
+- **30+ pull requests**, each reviewed by a teammate before merge
 - 2 languages, 4 Docker services, 0 inline scripts
 
 ## Run it locally
@@ -126,6 +124,7 @@ Server deployment: [deploy/DEPLOY.md](deploy/DEPLOY.md).
 
 ## Roadmap
 
+- **Open trial** with students from our faculty, and a feedback button on every page.
 - **Account page**: change email, export my data, delete my account (today the admin does it on request).
 - **Coach sign-up**: request a coach account, approved by an admin (today an admin creates it).
 - **"Explain this topic"**: a short AI explanation of a weak topic with one worked example, no code.
